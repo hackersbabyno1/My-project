@@ -13,7 +13,7 @@ TEMP_DOWNLOAD_DIR = "/storage/emulated/0/Download"
 # ใช้ศูนย์กลาง /data เป็นหลัก ถ้าไม่มีจึงใช้ /storage/emulated/0/Dev
 BASE_DIR = MASTER_DIR if os.path.isdir(MASTER_DIR) else DEV_BOT_DIR
 MEMORY_FILE = os.path.join(BASE_DIR, "memory.json")
-LOCK_FILE = os.path.join(BASE_DIR, ".memory.lock")
+LOCK_FILE = os.path.expanduser("~/.ai_girl_bot_memory.lock") if BASE_DIR.startswith("/storage/") else os.path.join(BASE_DIR, ".memory.lock")
 
 BOT_NAME = "บอทตัวน้อย (ตัวเล็ก)"
 BOT_BIRTHDAY = datetime.datetime(2026, 11, 11)
@@ -116,9 +116,9 @@ def append_chat(user_msg, bot_reply, source_env="Termux"):
             try:
                 m420 = os.path.join(BASE_DIR, "MASTER_MEMORY_420KB.json")
                 if os.path.isdir(BASE_DIR):
-                    shutil.copy2(MEMORY_FILE, m420)
+                    pass
                 if os.path.isdir(DEV_BOT_DIR) and BASE_DIR != DEV_BOT_DIR:
-                    shutil.copy2(MEMORY_FILE, os.path.join(DEV_BOT_DIR, "memory.json"))
+                    pass
             except Exception:
                 pass
             return data

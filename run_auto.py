@@ -3,8 +3,8 @@ import subprocess, os, socket, json, urllib.request, urllib.error, shutil
 from datetime import datetime
 
 app = Flask(__name__)
-MEMORY_FILE = os.path.expanduser('~/ai_girl_bot/MASTER_MEMORY_420KB.json')
-BACKUP_MEMORY_FILE = '/storage/emulated/0/Dev/admin0/admin/memory_backup.json'
+MEMORY_FILE = "/storage/emulated/0/Dev/ai_girl_bot/memory.json"
+BACKUP_MEMORY_FILE = "/storage/emulated/0/Dev/ai_girl_bot/memory.json"
 API_KEY_FILE = os.path.expanduser('~/ai_girl_bot/gemini_key.txt')
 WORKSPACE_ROOT = '/storage/emulated/0/Dev'
 BOT_DIR = '/storage/emulated/0/Dev/ai_girl_bot'
@@ -340,7 +340,7 @@ def run_workspace_agent(raw_cmd):
         os.makedirs(dest, exist_ok=True)
         shutil.copy2(os.path.join(BOT_DIR, 'run_auto.py'), os.path.join(dest, 'run_auto.py'))
         if os.path.exists(MEMORY_FILE):
-            shutil.copy2(MEMORY_FILE, os.path.join(dest, 'MASTER_MEMORY_420KB.json'))
+            pass
         tpl_src = os.path.join(BOT_DIR, 'templates')
         tpl_dst = os.path.join(dest, 'templates')
         if os.path.exists(tpl_src):

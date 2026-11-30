@@ -1,2 +1,16 @@
-cd /storage/emulated/0/Dev/ai_girl_bot
+   cd /storage/emulated/0/Dev/ai_girl_bot
 python main.py
+
+  python3 /storage/emulated/0/Dev/ai_girl_bot
+/girl_cli_bot.py
+
+  ssh root@162.35.47.89
+
+  ~/.shortcuts/duo
+
+ ssh root@162.35.47.89 'systemctl is-active bot02-ws.service; ls -lh /root/work_new/bot_02_debian/server.js; ls -la /root/work_new/bot_02_debian/backup_old | tail -n 5'
+
+
+ ~/.shortcuts/พี่น้อง
+
+ /data/data/com.termux/files/home/.shortcuts/พี่น้อง
