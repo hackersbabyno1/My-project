@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ai_girl_bot</title></head>
+<body>
+  <h2>Ai_girl_bot Online</h2>
+  <p>Service is running on Render.</p>
+  <form id="f"><input id="p" placeholder="พิมพ์ข้อความ..." required><button type="submit">ส่ง</button></form>
+  <pre id="out"></pre>
+  <script>
+    document.getElementById("f").onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await fetch("/api/ai-bridge", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt: document.getElementById("p").value})});
+      document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
