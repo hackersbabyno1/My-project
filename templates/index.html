@@ -1,85 +1,50 @@
-<style>
-  html, body {
-    padding: 4px !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-  div {
-    max-height: fit-content !important;
-  }
-  div[style*="gradient"], 
-  div[class*="header"], 
-  div[class*="banner"] {
-    padding: 8px 5px !important;
-    min-height: auto !important;
-    height: 45px !important;
-    font-size: 13px !important;
-  }
-  h1, h2, h3, h4, p, span {
-    margin: 2px 0 !important;
-    padding: 0 !important;
-    line-height: 1.2 !important;
-  }
-  body > div > div,
-  .container > div {
-    margin-bottom: 6px !important;
-    padding: 6px !important;
-  }
-</style>
-<style>
-    body {
-        margin: 0;
-        padding: 5px;
-        box-sizing: border-box;
-    }
-    .card, .product-card {
-        margin-bottom: 8px !important;
-        padding: 6px !important;
-        border-radius: 10px;
-        max-height: none;
-    }
-    .card-header, .product-banner {
-        padding: 12px 8px !important;
-        font-size: 14px !important;
-    }
-    .product-title {
-        font-size: 13px !important;
-        margin: 4px 0 !important;
-    }
-    .price {
-        font-size: 14px !important;
-        margin: 2px 0 !important;
-    }
-    .status-badge {
-        padding: 2px 6px !important;
-        font-size: 11px !important;
-    }
-</style>
-/* ปรับสไตล์การ์ดสินค้าให้กระชับพอดีหน้าจอ */
-.card, .product-card {
-    margin-bottom: 10px !important;  /* ลดระยะห่างระหว่างการ์ด */
-    padding: 8px !important;         /* ลดพื้นที่ว่างด้านใน */
-    border-radius: 12px;
-}
-
-/* ลดความสูงของส่วนหัวการ์ด (แถบสี) ให้แคบลง */
-.card-header, .product-banner {
-    padding: 15px 10px !important;   /* ปรับความสูงหัวการ์ดให้พอดี ไม่กินพื้นที่ */
-    font-size: 16px;
-}
-
-/* กระชับขนาดตัวหนังสือและป้ายสถานะ */
-.product-title {
-    font-size: 14px !important;
-    margin: 5px 0 !important;
-}
-
-.price {
-    font-size: 16px !important;
-    margin: 2px 0 !important;
-}
-
-.status-badge {
-    padding: 3px 8px !important;
-    font-size: 12px !important;
-}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ai_girl_bot</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #111; color: #eee; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #444; font-size: 15px; }
+    input { flex: 1; background: #111; color: #fff; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+    form { display: flex; gap: 8px; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0d0d0d; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Ai_girl_bot</h2>
+    <p>สถานะ: พร้อมใช้งานบน Render</p>
+    <form id="chat-form">
+      <input id="prompt-input" type="text" placeholder="พิมพ์ข้อความหรือคำสั่ง..." required>
+      <button type="submit">ส่ง</button>
+    </form>
+  </div>
+  <div class="card">
+    <strong>ผลลัพธ์:</strong>
+    <pre id="result-box">รอคำสั่ง...</pre>
+  </div>
+  <script>
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('prompt-input');
+      const box = document.getElementById('result-box');
+      box.textContent = 'กำลังส่ง...';
+      try {
+        const res = await fetch('/api/ai-bridge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: input.value })
+        });
+        const data = await res.json();
+        box.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        box.textContent = String(err);
+      }
+    });
+  </script>
+</body>
+</html>
