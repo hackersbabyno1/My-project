@@ -3,6 +3,10 @@ import subprocess, os, socket, json, urllib.request, urllib.error, shutil
 from datetime import datetime
 
 app = Flask(__name__)
+
+@app.route("/healthz")
+def healthz():
+    return "ok", 200
 MEMORY_FILE = "/storage/emulated/0/Dev/ai_girl_bot/memory.json"
 BACKUP_MEMORY_FILE = "/storage/emulated/0/Dev/ai_girl_bot/memory.json"
 API_KEY_FILE = os.path.expanduser('~/ai_girl_bot/gemini_key.txt')
