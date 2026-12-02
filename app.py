@@ -8,6 +8,20 @@ app = Flask(__name__)
 ADMIN_ROOT = "/storage/emulated/0/Dev"
 TERMUX_ROOT = os.path.expanduser("~")
 VPS_HOST = "root@162.35.47.89"
+IS_RAILWAY = bool(os.getenv("RAILWAY_ENVIRONMENT"))
+VPS_BRIDGE_URL = os.getenv("VPS_BRIDGE_URL", "").rstrip("/")
+VPS_BRIDGE_TOKEN = os.getenv("VPS_BRIDGE_TOKEN", "")
+
+def bridge_call(endpoint, params):
+    if not VPS_BRIDGE_URL:
+        return None
+    import json, urllib.parse, urllib.request
+    qs = urllib.parse.urlencode(params)
+    req = urllib.request.Request(f"{VPS_BRIDGE_URL}{endpoint}?{qs}")
+    if VPS_BRIDGE_TOKEN:
+        req.add_header("X-Bridge-Token", VPS_BRIDGE_TOKEN)
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
 def safe_local_list(base_dir, rel_path=""):
@@ -88,6 +102,13 @@ def api_termux():
 
 @app.route("/api/vps")
 def api_vps():
+    if IS_RAILWAY and VPS_BRIDGE_URL:
+        try:
+            data = bridge_call("/api/vps", request.args.to_dict())
+            if data is not None:
+                return jsonify(data)
+        except Exception as e:
+            return jsonify({"ok": False, "error": f"Bridge error: {e}"})
     file_target = request.args.get("file", "")
     if file_target:
         if not file_target.startswith("/"):
@@ -147,6 +168,13 @@ def api_vps():
 
 @app.route("/api/procs")
 def api_procs():
+    if IS_RAILWAY and VPS_BRIDGE_URL:
+        try:
+            data = bridge_call("/api/procs", request.args.to_dict())
+            if data is not None:
+                return jsonify(data)
+        except Exception as e:
+            return jsonify({"ok": False, "error": f"Bridge error: {e}"})
     def clean_ps(lines):
         out = []
         skip_exact_or_sub = (
