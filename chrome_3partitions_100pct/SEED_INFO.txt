@@ -1,0 +1,8 @@
+SEED_TYPE: TRUE_SEED (เมล็ดพันธุ์แท้)
+STATUS: VERIFIED_100_PERCENT (สำเร็จ 100%)
+PROJECT: chrome_3partitions (Flask port 18888)
+VERIFIED_FEATURES:
+- VPS file & directory caching persisted in localStorage
+- Guard for large (>200KB) & binary files with partial/confirm load option
+- Refresh button on VPS zone header & single-row mobile button layout
+- Verified UI & JS syntax clean; future enhancements deferred
