@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAULT FULL CONTROL (10 Functions)</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --green: #22c55e; --red: #ef4444; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 10px; }
+        h2 { text-align: center; color: var(--green); font-size: 1.1rem; margin-bottom: 8px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 6px; }
+        .card h3 { color: #fbbf24; font-size: 0.9rem; margin: 0; }
+        .card.collapsed .card-body { display: none; }
+        input, textarea, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; }
+        .btn-group { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+        button { border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.75rem; color: white; }
+        .btn-green { background: #22c55e; flex: 1; }
+        .btn-blue { background: #3b82f6; flex: 1; }
+        .btn-mic { background: #8b5cf6; }
+        .btn-speak { background: #0ea5e9; }
+        .btn-collapse { background: #475569; padding: 2px 6px; font-size: 0.7rem; }
+        .output { background: #0b0f19; border: 1px solid var(--border); padding: 6px; border-radius: 4px; margin-top: 4px; white-space: pre-wrap; font-family: monospace; font-size: 0.75rem; max-height: 120px; overflow-y: auto; color: #4ade80; }
+    </style>
+</head>
+<body>
+    <div style="max-width:800px;margin:0 auto;">
+        <h2>🛡️ VAULT FULL CONTROL (10 Functions)</h2>
+        
+        <div class="card" id="card-1"><div class="card-header"><h3>1. AI-to-AI Bridge</h3><button class="btn-collapse" onclick="toggleCard('card-1')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-1">Connected...</div>
+            <div class="btn-group"><button id="ttsBtn" class="btn-green" onclick="toggleTTS()">🔊 เสียงเลขา: เปิด</button><button class="btn-mic" onclick="startSpeech('p1')">🎙️ พูด</button></div>
+            <textarea id="p1" rows="2">ทดสอบระบบ</textarea>
+            <div class="btn-group"><button class="btn-green" onclick="runApi('/api/bridge', 'p1', 'out-1')">🚀 ส่ง</button><button class="btn-speak" onclick="speakText('out-1')">🔊 ลำโพง</button></div>
+        </div></div>
+
+        <div class="card" id="card-2"><div class="card-header"><h3>2. Direct AI Control</h3><button class="btn-collapse" onclick="toggleCard('card-2')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-2">พร้อมรับคำสั่ง...</div>
+            <textarea id="p2" rows="2">สถานะระบบ</textarea>
+            <div class="btn-group"><button class="btn-blue" onclick="runApi('/api/control', 'p2', 'out-2')">⚡ ประมวลผล</button><button class="btn-speak" onclick="speakText('out-2')">🔊 ลำโพง</button></div>
+        </div></div>
+
+        <div class="card" id="card-3"><div class="card-header"><h3>3. Workspace Agent</h3><button class="btn-collapse" onclick="toggleCard('card-3')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-3">พร้อมทำงาน...</div>
+            <textarea id="p3" rows="2">ความจำ</textarea>
+            <div class="btn-group"><button class="btn-green" onclick="runApi('/api/workspace', 'p3', 'out-3')">📂 เรียกใช้งาน</button><button class="btn-speak" onclick="speakText('out-3')">🔊 ลำโพง</button></div>
+        </div></div>
+
+        <div class="card" id="card-4"><div class="card-header"><h3>4. Termux Shell</h3><button class="btn-collapse" onclick="toggleCard('card-4')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-4">Terminal Ready...</div>
+            <input type="text" id="cmd-input" value="ls -la">
+            <div class="btn-group"><button style="background:var(--red);" onclick="runShell()">💻 รันคำสั่ง</button><button class="btn-speak" onclick="speakText('out-4')">🔊 ลำโพง</button></div>
+        </div></div>
+
+        <div class="card" id="card-5"><div class="card-header"><h3>5. Home Files</h3><button class="btn-collapse" onclick="toggleCard('card-5')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-5">แสดงไฟล์ Home...</div>
+            <button class="btn-green" onclick="fetchGet('/api/home-files', 'out-5')">📂 โหลด Home Files</button>
+        </div></div>
+
+        <div class="card" id="card-6"><div class="card-header"><h3>6. External Storage</h3><button class="btn-collapse" onclick="toggleCard('card-6')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-6">เข้าถึงพื้นที่จัดเก็บภายนอก...</div>
+            <button class="btn-blue" onclick="fetchGet('/api/external-storage', 'out-6')">🗂️ โหลด External Storage</button>
+        </div></div>
+
+        <div class="card" id="card-7"><div class="card-header"><h3>7. Vision Batch & Index Dashboard</h3><button class="btn-collapse" onclick="toggleCard('card-7')">➖ ยุบ</button></div><div class="card-body">
+            <div style="display:flex;gap:6px;font-size:11px;margin-bottom:6px;">
+                <div style="background:#0f172a;padding:6px;border:1px solid var(--border);border-radius:4px;flex:1;">รูป: <b id="v-cnt" style="color:#34d399;">...</b></div>
+                <div style="background:#0f172a;padding:6px;border:1px solid var(--border);border-radius:4px;flex:1;">ขนาด: <b id="v-mb" style="color:#34d399;">...</b></div>
+                <button id="vModeBtn" onclick="vToggleMode()" style="background:#2563eb;padding:4px;">ตาราง</button>
+            </div>
+            <select id="vDirSel" onchange="vPickDir(this.value)" style="margin-bottom:6px;"></select>
+            <input type="text" id="vSearch" placeholder="🔍 ค้นหาไฟล์..." oninput="vFilter()" style="margin-bottom:6px;">
+            <div id="vBox" onscroll="vScroll()" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);background:#0b1120;padding:4px;">
+                <div id="vGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:4px;"></div>
+                <table id="vTbl" style="display:none;width:100%;font-size:11px;"><tbody id="vTbody"></tbody></table>
+            </div>
+        </div></div>
+
+        <div class="card" id="card-8"><div class="card-header"><h3>8. Audio Log & Speech Hub</h3><button class="btn-collapse" onclick="toggleCard('card-8')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-8">Audio Hub Ready...</div>
+            <textarea id="p8" rows="2">ข้อความเสียงหรือบันทึก</textarea>
+            <div class="btn-group"><button class="btn-green" onclick="runApi('/api/audio-log', 'p8', 'out-8')">🎙️ บันทึกเสียง/ล็อก</button><button class="btn-speak" onclick="speakText('out-8')">🔊 ลำโพง</button></div>
+        </div></div>
+
+        <div class="card" id="card-9"><div class="card-header"><h3>9. Memory Guardian & Backup</h3><button class="btn-collapse" onclick="toggleCard('card-9')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-9">Memory Status Ready...</div>
+            <div class="btn-group"><button class="btn-blue" onclick="fetchGet('/api/memory-status', 'out-9')">🔍 ตรวจสอบความจำ</button><button class="btn-green" onclick="fetchGet('/api/memory-sync', 'out-9')">🔄 ซิงค์ความจำ</button></div>
+        </div></div>
+
+        <div class="card" id="card-10"><div class="card-header"><h3>10. System Diagnostics & Proxy</h3><button class="btn-collapse" onclick="toggleCard('card-10')">➖ ยุบ</button></div><div class="card-body">
+            <div class="output" id="out-10">Diagnostics Ready...</div>
+            <div class="btn-group"><button class="btn-blue" onclick="fetchGet('/api/diagnostics', 'out-10')">📊 เช็คระบบเซิร์ฟเวอร์</button><button style="background:var(--red);" onclick="fetchGet('/api/proxy-status', 'out-10')">🌐 เช็ค Proxy Tunnel</button></div>
+        </div></div>
+    </div>
+
+    <div id="vModal" onclick="vClose(event)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:10px;">
+        <div style="background:#1e293b;border:1px solid #475569;border-radius:8px;padding:10px;text-align:center;max-width:90%;">
+            <img id="vMImg" style="max-width:100%;max-height:50vh;border-radius:4px;"><br>
+            <div id="vMTit" style="font-size:11px;color:#38bdf8;margin-top:4px;word-break:break-all;"></div>
+            <button onclick="vClose()" style="margin-top:6px;background:var(--red);padding:4px 10px;">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(id) {
+            let c = document.getElementById(id);
+            c.classList.toggle('collapsed');
+            let b = c.querySelector('.btn-collapse');
+            b.innerText = c.classList.contains('collapsed') ? '➕ ขยาย' : '➖ ยุบ';
+        }
+        let tts = true, voices = [];
+        if('speechSynthesis' in window) { voices = window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => voices = window.speechSynthesis.getVoices(); }
+        function speak(text) {
+            if(!tts || !'speechSynthesis' in window) return;
+            let v = voices.find(x => x.lang.includes('th')) || voices[0];
+            let u = new SpeechSynthesisUtterance(text.replace(/[*#_`]/g,''));
+            u.lang = 'th-TH'; if(v) u.voice = v;
+            window.speechSynthesis.speak(u);
+        }
+        function speakText(id) { speak(document.getElementById(id).innerText); }
+        function toggleTTS() {
+            tts = !tts;
+            let btn = document.getElementById('ttsBtn');
+            btn.innerText = tts ? "🔊 เสียงเลขา: เปิด" : "🔇 เสียงเลขา: ปิด";
+            if(tts) speak("ระบบเสียงเลขาเปิดแล้วค่ะป๋า");
+        }
+        function startSpeech(id) {
+            let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if(!Rec) { alert("เบราว์เซอร์ไม่รองรับไมค์"); return; }
+            let r = new Rec(); r.lang = 'th-TH';
+            r.onstart = () => speak("เชิญพูดค่ะป๋า");
+            r.onresult = e => document.getElementById(id).value = e.results[0][0].transcript;
+            r.start();
+        }
+        async function runApi(url, inId, outId) {
+            let val = document.getElementById(inId).value, out = document.getElementById(outId);
+            out.innerText = "กำลังประมวลผล...";
+            try {
+                let res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:val, command:val})});
+                let d = await res.json();
+                let txt = d.bridge_response || d.response || d.output || d.result || JSON.stringify(d);
+                out.innerText = txt; speak(txt);
+            } catch(e) { out.innerText = "Error: "+e; }
+        }
+        async function fetchGet(url, outId) {
+            let out = document.getElementById(outId); out.innerText = "กำลังโหลด...";
+            try {
+                let res = await fetch(url); let d = await res.json();
+                out.innerText = JSON.stringify(d, null, 2); speak("โหลดสำเร็จค่ะป๋า");
+            } catch(e) { out.innerText = "Error: "+e; }
+        }
+        async function runShell() {
+            let cmd = document.getElementById('cmd-input').value, out = document.getElementById('out-4');
+            out.innerText = "กำลังรันคำสั่ง...";
+            try {
+                let res = await fetch('/api/shell', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({cmd:cmd})});
+                let d = await res.json(); out.innerText = d.result || d.output || JSON.stringify(d); speak("รันสำเร็จค่ะป๋า");
+            } catch(e) { out.innerText = "Error: "+e; }
+        }
+        let vAll=[], vSub=[], vIdx=0, vMode='grid', vDir='ALL';
+        document.body.appendChild(document.getElementById('vModal'));
+        const getDir = p => p && p.lastIndexOf('/')>0 ? p.slice(0, p.lastIndexOf('/')) : '/';
+        function vOpen(i) {
+            let x = vSub[i]; if(!x) return;
+            document.getElementById('vMImg').src = '/api/vision_img?path='+encodeURIComponent(x.path);
+            document.getElementById('vMTit').innerText = x.filename;
+            document.getElementById('vModal').style.display = 'flex';
+        }
+        function vClose(e) { if(e) e.stopPropagation(); document.getElementById('vModal').style.display = 'none'; }
+        function vBuildDirs() {
+            let map = {}; vAll.forEach(x => { let d = getDir(x.path); map[d] = (map[d]||0)+1; });
+            let list = Object.entries(map).sort((a,b)=>b[1]-a[1]);
+            document.getElementById('vDirSel').innerHTML = '<option value="ALL">📁 ทั้งหมด ('+vAll.length+')</option>' + list.map(([d,n])=>'<option value="'+d+'">📂 '+d+' ('+n+')</option>').join('');
+            document.getElementById('vDirSel').value = vDir;
+        }
+        function vPickDir(d) { vDir = d; vFilter(); }
+        function vToggleMode() {
+            vMode = vMode==='grid'?'tbl':'grid';
+            document.getElementById('vGrid').style.display = vMode==='grid'?'grid':'none';
+            document.getElementById('vTbl').style.display = vMode==='tbl'?'table':'none';
+            document.getElementById('vModeBtn').innerText = vMode==='grid'?'ตาราง':'รูป';
+            vReset();
+        }
+        function vMore() {
+            if(vIdx>=vSub.length) return;
+            let s = vSub.slice(vIdx, vIdx+40), base = vIdx; vIdx += s.length;
+            if(vMode==='grid') {
+                document.getElementById('vGrid').insertAdjacentHTML('beforeend', s.map((x,i)=>sprintfVid(x, base+i)).join(''));
+            } else {
+                document.getElementById('vTbody').insertAdjacentHTML('beforeend', s.map((x,i)=>sprintfTr(x, base+i)).join(''));
+            }
+        }
+        function sprintfVid(x, idx) {
+            return '<div onclick="vOpen('+idx+')" style="background:#1e293b;border:1px solid #334155;padding:2px;border-radius:4px;text-align:center;"><img src="/api/vision_img?path='+encodeURIComponent(x.path)+'" loading="lazy" style="width:100%;height:50px;object-fit:cover;"><div style="font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+x.filename+'</div></div>';
+        }
+        function sprintfTr(x, idx) {
+            return '<tr onclick="vOpen('+idx+')" style="border-bottom:1px solid #333;"><td style="padding:2px;"><img src="/api/vision_img?path='+encodeURIComponent(x.path)+'" style="width:30px;height:30px;object-fit:cover;"></td><td>'+x.filename+'</td><td>'+(x.size_bytes||0)+'B</td></tr>';
+        }
+        function vReset() { vIdx=0; document.getElementById('vGrid').innerHTML=''; document.getElementById('vTbody').innerHTML=''; vMore(); }
+        function vScroll() { let b=document.getElementById('vBox'); if(b.scrollTop+b.clientHeight>=b.scrollHeight-50) vMore(); }
+        function vFilter() {
+            let q = document.getElementById('vSearch').value.toLowerCase();
+            vSub = vAll.filter(x => (vDir==='ALL' || getDir(x.path)===vDir) && (!q || x.filename.toLowerCase().includes(q)));
+            document.getElementById('v-cnt').innerText = vSub.length;
+            document.getElementById('v-mb').innerText = (vSub.reduce((s,x)=>s+(x.size_bytes||0),0)/1048576).toFixed(1)+'MB';
+            vReset();
+        }
+        fetch('/api/vision_index').then(r=>r.json()).then(d=>{
+            vAll = d.items || []; vSub = vAll;
+            document.getElementById('v-cnt').innerText = vAll.length;
+            document.getElementById('v-mb').innerText = (vAll.reduce((s,x)=>s+(x.size_bytes||0),0)/1048576).toFixed(1)+'MB';
+            vBuildDirs(); vReset();
+        }).catch(e=>console.log(e));
+    </script>
+</body>
+</html>

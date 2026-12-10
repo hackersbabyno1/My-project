@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAULT FULL CONTROL (10 Functions)</title>
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 10px; }
+        h2 { text-align: center; color: #22c55e; font-size: 18px; margin: 10px 0; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px; margin-bottom: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 5px; margin-bottom: 8px; }
+        .card h3 { margin: 0; color: #fbbf24; font-size: 14px; }
+        textarea, input[type="text"] { width: 100%; background: #0f172a; border: 1px solid #475569; color: #f8fafc; padding: 8px; border-radius: 6px; box-sizing: border-box; margin-bottom: 6px; resize: vertical; font-size: 13px; }
+        .btn-group { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+        button { border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; color: white; }
+        .btn-green { background: #22c55e; flex: 1; }
+        .btn-green:hover { background: #16a34a; }
+        .btn-red { background: #ef4444; flex: 1; }
+        .btn-blue { background: #3b82f6; flex: 1; }
+        .btn-collapse { background: #475569; padding: 4px 8px; font-size: 11px; }
+        .btn-collapse:hover { background: #64748b; }
+        .output { background: #0b0f19; border: 1px solid #334155; padding: 8px; border-radius: 6px; margin-top: 6px; white-space: pre-wrap; font-family: monospace; font-size: 12px; max-height: 120px; overflow-y: auto; color: #4ade80; display: block; }
+    </style>
+</head>
+<body>
+    <h2>🛡️ VAULT FULL CONTROL (10 Functions)</h2>
+
+    <!-- 1. AI-to-AI Bridge -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🤖 1. AI-to-AI Bridge (Family AI)</h3>
+            <button class="btn-collapse" onclick="toggleCard('o1', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-blue" style="background: #0284c7;" onclick="toggleAudio()">🔊 เสียงเลขา: เปิดอยู่</button>
+            <button class="btn-blue" style="background: #64748b;" onclick="alert('ฟังก์ชันไมค์พร้อมใช้งาน')">🎙️ กดเพื่อพูด (Mic)</button>
+        </div>
+        <textarea id="p1" rows="2" placeholder="ป้อนคำสั่งเชื่อมต่อไปยัง AI ตัวที่ 2..."></textarea>
+        <button class="btn-green" onclick="runApi('/api/bridge', 'p1', 'o1')">🔒 ส่งข้ามสะพาน AI (ยืนยันสองชั้น)</button>
+        <div id="o1" class="output">AI-to-AI Bridge connected successfully.</div>
+    </div>
+
+    <!-- 2. Direct AI Control -->
+    <div class="card">
+        <div class="card-header">
+            <h3>💬 2. Direct AI Control</h3>
+            <button class="btn-collapse" onclick="toggleCard('o2', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-blue" style="background: #0284c7;" onclick="toggleAudio()">🔊 เสียงเลขา: เปิดอยู่</button>
+            <button class="btn-blue" style="background: #64748b;" onclick="alert('ฟังก์ชันไมค์พร้อมใช้งาน')">🎙️ กดเพื่อพูด (Mic)</button>
+        </div>
+        <textarea id="p2" rows="2" placeholder="คุย/สั่งการ AI..."></textarea>
+        <button class="btn-green" onclick="runApi('/api/control', 'p2', 'o2')">🔒 ส่งคำสั่ง Direct AI (ยืนยันสองชั้น)</button>
+        <div id="o2" class="output">พร้อมรับคำสั่ง . . .</div>
+    </div>
+
+    <!-- 3. Workspace / Agent -->
+    <div class="card">
+        <div class="card-header">
+            <h3>💼 3. Workspace / ⚡ Agent</h3>
+            <button class="btn-collapse" onclick="toggleCard('o3', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-blue" style="background: #0284c7;" onclick="toggleAudio()">🔊 เสียงเลขา: เปิดอยู่</button>
+            <button class="btn-blue" style="background: #64748b;" onclick="alert('ฟังก์ชันไมค์พร้อมใช้งาน')">🎙️ กดเพื่อพูด (Mic)</button>
+        </div>
+        <textarea id="p3" rows="2" placeholder="สั่งงาน workspace..."></textarea>
+        <button class="btn-green" onclick="runApi('/api/workspace', 'p3', 'o3')">🔒 สั่งงาน Workspace (ยืนยันสองชั้น)</button>
+        <div id="o3" class="output">พร้อมทำงาน . . .</div>
+    </div>
+
+    <!-- 4. Termux Shell -->
+    <div class="card">
+        <div class="card-header">
+            <h3>💻 4. Termux Shell (Real-time 2-Way)</h3>
+            <button class="btn-collapse" onclick="toggleCard('o4', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <input type="text" id="p4" placeholder="คำสั่ง Linux เช่น ls, pwd..." />
+        <button class="btn-red" onclick="runApi('/api/shell', 'p4', 'o4', true)">รันคำสั่ง Shell</button>
+        <div id="o4" class="output">Termux Terminal Ready...</div>
+    </div>
+
+    <!-- 5. Termux Home Directory -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📂 5. Termux Home Directory (~)</h3>
+            <button class="btn-collapse" onclick="toggleCard('o5', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <div style="font-size: 11px; color: #94a3b8; margin-bottom: 6px;">Path: /storage/emulated/0/Dev/ai_workspace_ch3</div>
+        <button class="btn-blue" onclick="loadHomeFiles()">📁 โหลดไฟล์ Home ปกติ</button>
+        <div id="o5" class="output">กดปุ่มเพื่อโหลดไฟล์ใน Home...</div>
+    </div>
+
+    <!-- 6. Admin External Storage Access Control -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🔐 6. Admin External Storage Access</h3>
+            <button class="btn-collapse" onclick="toggleCard('o6', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <div style="font-size: 11px; color: #fbbf24; margin-bottom: 6px;">Path: /storage/emulated/0/Dev/admin0/admin</div>
+        <button class="btn-blue" onclick="loadAdminFiles()">📁 โหลดข้อมูลโฟลเดอร์แอดมิน</button>
+        <div id="o6" class="output">กดปุ่มเพื่อโหลดไฟล์แอดมิน...</div>
+    </div>
+
+    <!-- 7. Option 7 Extended Module -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🚀 7. Option 7 Extended Module</h3>
+            <button class="btn-collapse" onclick="toggleCard('o7', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <button class="btn-blue" onclick="runApi('/api/option7', '', 'o7')">🚀 รันระบบโมดูล 7</button>
+        <div id="o7" class="output">ช่องระบบสำรอง 7 พร้อม...</div>
+    </div>
+
+    <!-- 8. Option 8 Extended Module -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🚀 8. Option 8 Extended Module</h3>
+            <button class="btn-collapse" onclick="toggleCard('o8', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <button class="btn-blue" onclick="runApi('/api/option8', '', 'o8')">🚀 รันระบบโมดูล 8</button>
+        <div id="o8" class="output">ช่องระบบสำรอง 8 พร้อม...</div>
+    </div>
+
+    <!-- 9. Option 9 Extended Module -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🚀 9. Option 9 Extended Module</h3>
+            <button class="btn-collapse" onclick="toggleCard('o9', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <button class="btn-blue" onclick="runApi('/api/option9', '', 'o9')">🚀 รันระบบโมดูล 9</button>
+        <div id="o9" class="output">ช่องระบบสำรอง 9 พร้อม...</div>
+    </div>
+
+    <!-- 10. Option 10 Extended Module -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🚀 10. Option 10 Extended Module</h3>
+            <button class="btn-collapse" onclick="toggleCard('o10', this)">🔼 ยุบหน้าต่าง</button>
+        </div>
+        <button class="btn-blue" onclick="runApi('/api/option10', '', 'o10')">🚀 รันระบบโมดูล 10</button>
+        <div id="o10" class="output">ช่องระบบสำรอง 10 พร้อม...</div>
+    </div>
+
+    <script>
+        function toggleCard(outputId, btn) {
+            let out = document.getElementById(outputId);
+            if (out.style.display === "none") {
+                out.style.display = "block";
+                btn.innerText = "🔼 ยุบหน้าต่าง";
+            } else {
+                out.style.display = "none";
+                btn.innerText = "🔽 ขยายหน้าต่าง";
+            }
+        }
+
+        async function runApi(endpoint, inputId, outputId, isShell=false) {
+            let val = "";
+            if (inputId) {
+                let el = document.getElementById(inputId);
+                val = el.value.trim();
+                if (!val && !isShell) { alert("กรุณากรอกข้อความก่อนครับป๋า!"); return; }
+            }
+            let out = document.getElementById(outputId);
+            out.style.display = "block";
+            out.innerText = "⏳ กำลังประมวลผล...";
+            try {
+                let bodyData = isShell ? { cmd: val } : { prompt: val, command: val, message: val };
+                let res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(bodyData)
+                });
+                let data = await res.json();
+                out.innerText = data.result || data.output || JSON.stringify(data, null, 2);
+            } catch (err) {
+                out.innerText = "❌ เกิดข้อผิดพลาด: " + err.message;
+            }
+        }
+
+        async function loadHomeFiles() {
+            let out = document.getElementById("o5");
+            out.style.display = "block";
+            out.innerText = "⏳ กำลังโหลดไฟล์ Home...";
+            try {
+                let res = await fetch("/api/home-files");
+                let data = await res.json();
+                out.innerText = data.result || JSON.stringify(data, null, 2);
+            } catch (err) {
+                out.innerText = "❌ เกิดข้อผิดพลาด: " + err.message;
+            }
+        }
+
+        async function loadAdminFiles() {
+            let out = document.getElementById("o6");
+            out.style.display = "block";
+            out.innerText = "⏳ กำลังโหลดไฟล์แอดมิน...";
+            try {
+                let res = await fetch("/api/admin-files");
+                let data = await res.json();
+                out.innerText = data.result || JSON.stringify(data, null, 2);
+            } catch (err) {
+                out.innerText = "❌ เกิดข้อผิดพลาด: " + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
