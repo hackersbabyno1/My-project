@@ -1,0 +1,13 @@
+{
+  "seed_name": "master_vpn_v3_full_control",
+  "saved_at": "2026-11-29T22:02:00+07:00",
+  "vps_target": "http://162.35.47.89:3000",
+  "vps_dir": "/root/work_new/bot_02_debian",
+  "master_admin_uuid": "274a754c-8ff0-4ac9-95e5-84c07e379479",
+  "github_repo": "hackersbabyno1/master-vpn-app",
+  "last_good_commit": "3c0de21",
+  "last_good_run_id": "46273758740",
+  "apk_local_path": "/sdcard/Download/app-debug-v3.apk",
+  "status": "v3_installed_and_verified",
+  "pending_task": "align_app_ui_with_google_chrome_web_view"
+}

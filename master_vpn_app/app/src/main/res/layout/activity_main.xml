@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E293B"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#10B981"
+            android:text="เชื่อม VPN"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPasteUri"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#0284C7"
+            android:text="วางโปรโตคอล"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E293B"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="4dp">
+
+        <EditText
+            android:id="@+id/etUrlBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="#0F172A"
+            android:hint="พิมพ์หรือวางลิงก์เว็บ เช่น http://162.35.47.89:3000/10admin"
+            android:imeOptions="actionGo"
+            android:inputType="textUri"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:singleLine="true"
+            android:text="http://162.35.47.89:3000/"
+            android:textColor="#E2E8F0"
+            android:textColorHint="#64748B"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnTogglePanel"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:backgroundTint="#475569"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="ยุบ"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/panelWsBot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#162032"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
+
+            <Button
+                android:id="@+id/btnCheckWs"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="3dp"
+                android:backgroundTint="#334155"
+                android:text="เช็กสถานะ WS"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnStartWs"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="3dp"
+                android:backgroundTint="#059669"
+                android:text="เปิดรัน WS"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnStopWs"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:backgroundTint="#DC2626"
+                android:text="หยุด WS"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#162032"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingBottom="4dp">
+
+            <EditText
+                android:id="@+id/etBotCmd"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:background="#0F172A"
+                android:hint="พิมพ์คำสั่งถึงบอท..."
+                android:imeOptions="actionSend"
+                android:inputType="text"
+                android:paddingHorizontal="8dp"
+                android:singleLine="true"
+                android:textColor="#E2E8F0"
+                android:textColorHint="#64748B"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnSendBotCmd"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:backgroundTint="#7C3AED"
+                android:paddingHorizontal="12dp"
+                android:text="ส่งคำสั่ง"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#0B1220"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/tvWsLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="=== AI GIRLBOT &amp; WS (3000) ===\nพร้อมส่งคำสั่งและตรวจสถานะจาก 162.35.47.89:3000"
+                android:textColor="#CBD5E1"
+                android:textSize="11sp" />
+        </ScrollView>
+    </LinearLayout>
+
+    <WebView
+        android:id="@+id/webView3000"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

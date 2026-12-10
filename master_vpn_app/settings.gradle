@@ -1,0 +1,2 @@
+rootProject.name = "MasterVPN"
+include ':app'
