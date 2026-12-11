@@ -351,7 +351,7 @@ def run_workspace_agent(raw_cmd):
             shutil.copytree(tpl_src, tpl_dst, dirs_exist_ok=True)
         return f"🌱 [Workspace Agent]: บันทึกเมล็ดพันธุ์ '{seed_name}' ลง {dest} เรียบร้อย 100%!"
 
-    api_key = get_gemini_key()
+    api_key = "<REDACTED_KEY>"
     if api_key:
         ai_answer = ask_gemini_direct(cmd, api_key)
         mem = load_memory()
@@ -370,23 +370,66 @@ def index():
     return render_template('index.html')
 
 
+def _apply_selected_key_env(kid):
+    _load_env_4keys()
+    prev = {
+        "AI_PROVIDER_ORDER": os.environ.get("AI_PROVIDER_ORDER"),
+        "GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY"),
+        "OPENAI_API_KEY": os.environ.get("OPENAI_API_KEY"),
+        "OPENROUTER_API_KEY": os.environ.get("OPENROUTER_API_KEY"),
+        "GITHUB_MODELS_API_KEY": os.environ.get("GITHUB_MODELS_API_KEY"),
+    }
+    if kid == "gemini":
+        os.environ["AI_PROVIDER_ORDER"] = "gemini,openai,extra"
+    elif kid == "groq" and (os.environ.get("OPENAI_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "openai,gemini,extra"
+    elif kid == "openrouter" and (os.environ.get("OPENROUTER_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["GITHUB_MODELS_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "extra,gemini,openai"
+    elif kid == "github" and (os.environ.get("GITHUB_MODELS_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["OPENROUTER_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "extra,gemini,openai"
+    elif kid == "local" and _is_ollama_ready():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["OPENROUTER_API_KEY"] = ""
+        os.environ["GITHUB_MODELS_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "extra"
+    return prev
+
+def _restore_key_env(prev):
+    for k, v in (prev or {}).items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+
 def _ask_real_bot(prompt_text, source="WebUI"):
     prompt_text = (prompt_text or "").strip()
     if not prompt_text:
         return "กรุณาพิมพ์ข้อความหรือกดไมค์พูดก่อนค่ะ"
+    prev_env = _apply_selected_key_env(_get_selected_4key())
     try:
-        import bot_core
-        bot_core._load_local_gemini_env()
-        ans = bot_core._try_gemini_reply(prompt_text, source)
-        if ans and str(ans).strip():
-            try:
-                bot_core.append_chat(prompt_text, str(ans), source_env=source)
-            except Exception:
-                pass
-            return str(ans)
-    except Exception:
-        pass
-    return think_like_bot(prompt_text)
+        try:
+            import bot_core
+            bot_core._load_local_gemini_env()
+            ans = bot_core._try_gemini_reply(prompt_text, source)
+            if ans and str(ans).strip():
+                try:
+                    bot_core.append_chat(prompt_text, str(ans), source_env=source)
+                except Exception:
+                    pass
+                return str(ans)
+        except Exception:
+            pass
+        return think_like_bot(prompt_text)
+    finally:
+        _restore_key_env(prev_env)
 
 
 def _unified_girl_cli_reply(prompt_text):
@@ -509,6 +552,75 @@ def find_port(start=9510):
     return start
 
 
+
+KEY_4_SPECS = [
+    ("gemini", "GEMINI", ["GEMINI_API_KEY"]),
+    ("groq", "GROQ", ["OPENAI_API_KEY"]),
+    ("openrouter", "OPENROUTER", ["OPENROUTER_API_KEY"]),
+    ("github", "GITHUB", ["GITHUB_MODELS_API_KEY"]),
+    ("local", "LOCAL", ["OLLAMA_LOCAL"]),
+]
+
+def _is_ollama_ready():
+    try:
+        with socket.create_connection(("127.0.0.1", 11434), timeout=0.35):
+            return True
+    except Exception:
+        return False
+ACTIVE_KEY_FILE = os.path.join(BOT_DIR, ".active_ai_key")
+
+def _load_env_4keys():
+    env_p = os.path.join(BOT_DIR, ".gemini_local.env")
+    if os.path.exists(env_p):
+        with open(env_p, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if s and not s.startswith("#") and "=" in s:
+                    k, v = s.split("=", 1)
+                    k = k.strip()
+                    v = v.strip().strip('"').strip("'")
+                    if k and not os.environ.get(k):
+                        os.environ[k] = v
+
+def _get_4keys_status():
+    _load_env_4keys()
+    items = []
+    for kid, label, envs in KEY_4_SPECS:
+        ready = _is_ollama_ready() if kid == "local" else any((os.environ.get(e) or "").strip() for e in envs)
+        items.append({"id": kid, "label": label, "ready": bool(ready)})
+    selected = ""
+    if os.path.exists(ACTIVE_KEY_FILE):
+        try:
+            selected = open(ACTIVE_KEY_FILE, "r", encoding="utf-8").read().strip().lower()
+        except Exception:
+            selected = ""
+    ready_ids = [x["id"] for x in items if x["ready"]]
+    if selected not in [x["id"] for x in items]:
+        selected = ready_ids[0] if ready_ids else "gemini"
+    return {"selected": selected, "all_ready": len(ready_ids) == len(KEY_4_SPECS), "keys": items}
+
+def _get_selected_4key():
+    return _get_4keys_status().get("selected") or "gemini"
+
+@app.route('/api/key-status', methods=['GET'])
+def api_key_status():
+    return jsonify(_get_4keys_status())
+
+@app.route('/api/select-key', methods=['POST'])
+def api_select_key():
+    data = request.get_json(silent=True) or {}
+    kid = (data.get("key") or "").strip().lower()
+    valid_ids = [x[0] for x in KEY_4_SPECS]
+    if kid not in valid_ids:
+        return jsonify({"ok": False, "error": "invalid_key"}), 400
+    st = _get_4keys_status()
+    target = next((x for x in st["keys"] if x["id"] == kid), None)
+    if not target or not target["ready"]:
+        return jsonify({"ok": False, "error": "key_not_ready", "status": st}), 400
+    with open(ACTIVE_KEY_FILE, "w", encoding="utf-8") as f:
+        f.write(kid)
+    return jsonify({"ok": True, "status": _get_4keys_status()})
+
 @app.route('/api/cli-banner', methods=['GET'])
 def cli_banner():
     now = datetime.now()
@@ -569,6 +681,46 @@ def cli_banner():
         "all_mem_bytes": all_mem_bytes,
         "mem_json_bytes": mem_json_bytes,
         "total_mem_bytes": total_mem_bytes,"status": "success", "banner": chr(10).join(lines)})
+
+import subprocess as _sp, urllib.request as _ur, time as _tm
+
+def _ollama_running():
+    try:
+        with _ur.urlopen("http://127.0.0.1:11434/api/tags", timeout=1.5) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+@app.route("/api/ollama", methods=["GET", "POST"])
+def api_ollama():
+    if request.method == "GET":
+        return jsonify({"ok": True, "running": _ollama_running()})
+    data = request.get_json(silent=True) or {}
+    action = str(data.get("action") or "").strip().lower()
+    if action not in ("on", "off", "start", "stop", "toggle"):
+        return jsonify({"ok": False, "error": "invalid action"}), 400
+    cur = _ollama_running()
+    target = (not cur) if action == "toggle" else (action in ("on", "start"))
+    if target:
+        if not cur:
+            _sp.Popen(
+                ["ollama", "serve"],
+                stdout=_sp.DEVNULL,
+                stderr=_sp.DEVNULL,
+                start_new_session=True,
+            )
+            for _ in range(15):
+                _tm.sleep(0.5)
+                if _ollama_running():
+                    break
+    else:
+        _sp.run(["pkill", "-f", "ollama serve"], check=False)
+        for _ in range(10):
+            _tm.sleep(0.3)
+            if not _ollama_running():
+                break
+    return jsonify({"ok": True, "running": _ollama_running()})
+
 if __name__ == '__main__':
     preferred = 18890
     port = 18890

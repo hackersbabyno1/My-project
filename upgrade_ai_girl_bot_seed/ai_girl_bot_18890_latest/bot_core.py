@@ -401,6 +401,10 @@ def _try_gemini_reply(user_message, source_env):
         ctx = ("\n\n" + "\n\n".join(attached)) if attached else ""
         prompt = sys_role + mem_ctx + "\n\nข้อความจากป๋า:\n" + user_message + ctx
         out = mod.ask_gemini_smart(prompt, api_key=key, model=mdl, timeout=90, max_tokens=8192, openai_api_key=oai_key, openai_model=oai_mdl) if hasattr(mod, "ask_gemini_smart") else mod.ask_gemini(prompt, api_key=key, model=mdl, max_tokens=1024)
+        if not (isinstance(out, dict) and out.get("ok") and (out.get("text") or "").strip()) and hasattr(mod, "ask_extra_providers"):
+            extra_out = mod.ask_extra_providers(prompt, timeout=90, max_tokens=8192)
+            if isinstance(extra_out, dict) and extra_out.get("ok") and (extra_out.get("text") or "").strip():
+                out = extra_out
         if isinstance(out, dict):
             if out.get("ok") and isinstance(out.get("text"), str) and out["text"].strip():
                 return out["text"].strip()
