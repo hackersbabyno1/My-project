@@ -369,21 +369,110 @@ def run_workspace_agent(raw_cmd):
 def index():
     return render_template('index.html')
 
+
+def _apply_selected_key_env(kid):
+    _load_env_4keys()
+    prev = {
+        "AI_PROVIDER_ORDER": os.environ.get("AI_PROVIDER_ORDER"),
+        "GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY"),
+        "OPENAI_API_KEY": os.environ.get("OPENAI_API_KEY"),
+        "OPENROUTER_API_KEY": os.environ.get("OPENROUTER_API_KEY"),
+        "GITHUB_MODELS_API_KEY": os.environ.get("GITHUB_MODELS_API_KEY"),
+    }
+    if kid == "gemini":
+        os.environ["AI_PROVIDER_ORDER"] = "gemini,openai,extra"
+    elif kid == "groq" and (os.environ.get("OPENAI_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "openai,gemini,extra"
+    elif kid == "openrouter" and (os.environ.get("OPENROUTER_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["GITHUB_MODELS_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "extra,gemini,openai"
+    elif kid == "github" and (os.environ.get("GITHUB_MODELS_API_KEY") or "").strip():
+        os.environ["GEMINI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["OPENROUTER_API_KEY"] = ""
+        os.environ["AI_PROVIDER_ORDER"] = "extra,gemini,openai"
+    return prev
+
+def _restore_key_env(prev):
+    for k, v in (prev or {}).items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+
+def _ask_real_bot(prompt_text, source="WebUI"):
+    prompt_text = (prompt_text or "").strip()
+    if not prompt_text:
+        return "กรุณาพิมพ์ข้อความหรือกดไมค์พูดก่อนค่ะ"
+    prev_env = _apply_selected_key_env(_get_selected_4key())
+    try:
+        try:
+            import bot_core
+            bot_core._load_local_gemini_env()
+            ans = bot_core._try_gemini_reply(prompt_text, source)
+            if ans and str(ans).strip():
+                try:
+                    bot_core.append_chat(prompt_text, str(ans), source_env=source)
+                except Exception:
+                    pass
+                return str(ans)
+        except Exception:
+            pass
+        return think_like_bot(prompt_text)
+    finally:
+        _restore_key_env(prev_env)
+
+
+def _unified_girl_cli_reply(prompt_text):
+    raw = (prompt_text or "").strip()
+    if not raw:
+        return "กรุณาพิมพ์ข้อความหรือกดไมค์พูดก่อนค่ะ"
+    tl = (
+        raw.lower()
+        .replace("อุนหภูมิ", "อุณหภูมิ")
+        .replace("โคด", "โค้ด")
+        .replace("จำไรได้", "จำอะไรได้")
+        .replace("ทำไรได้", "ทำอะไรได้")
+    )
+    try:
+        import girl_cli_bot as gcb
+        m = gcb.load_memory() if hasattr(gcb, "load_memory") else {}
+        if not isinstance(m, dict):
+            m = {}
+        try:
+            from quick_status import quick_status_reply
+            _qs = quick_status_reply(tl, gcb.calculate_age_days(m.get("birth_date", "")) or 22)
+            if _qs:
+                return _qs
+        except Exception:
+            pass
+        mem_snip = ""
+        if any(k in tl for k in ["จำไรได้", "จำอะไรได้", "จำได้ไหม", "ความจำ", "จำได้บ้าง"]) and hasattr(gcb, "search_admin_bot_memory"):
+            try:
+                mem_snip = (gcb.search_admin_bot_memory(raw) or "").strip()
+            except Exception:
+                mem_snip = ""
+        ans = gcb.generate_girl_response(raw, m) if hasattr(gcb, "generate_girl_response") else ""
+        if ans and str(ans).strip():
+            if mem_snip:
+                return f"{str(ans).strip()}\n\n[ความจำที่ค้นพบ]\n{mem_snip}"
+            return str(ans).strip()
+    except Exception:
+        pass
+    return _ask_real_bot(raw, "WebUI")
+
 @app.route('/api/ai-bridge', methods=['POST'])
 def ai_bridge():
     data = request.get_json(silent=True) or {}
-    user_prompt = data.get('prompt', '')
-    pipeline_log = [
-        f"👴 [ปู่ใหญ่ Orchestrator]: รับโจทย์ '{user_prompt}' กระจายงานเข้าห้องประชุม...",
-        "👨 พ่อ [Gemini Agent]: วิเคราะห์โครงสร้างและต้นตอปัญหาสำเร็จ",
-        "👩 แม่ [OpenAI Agent]: ตรวจสอบตรรกะคำสั่งและแนวทางแก้ไข",
-        "🧔 ลุง [Claude Agent] & 💻 พี่ใหญ่ [Copilot]: ตรวจความถูกต้องชุดโค้ด",
-        "👦 พี่ชาย [Llama Agent] & 🤖 น้องเล็ก [Custom Bot]: สรุปผลลัพธ์พร้อมใช้งาน",
-        "\n✨ [AI ครอบครัวรุมวิเคราะห์]: ประมวลผลเสร็จสิ้น (แสดงผลเฉพาะช่องที่ 1)"
-    ]
-    final_output = "\n".join(pipeline_log)
-    print(f"\n[Termux Log - ช่องที่ 1 Family AI]\n{final_output}\n")
-    return jsonify({"status": "success", "bridge_response": final_output})
+    user_prompt = (data.get('prompt') or data.get('message') or data.get('text') or '').strip()
+    if not user_prompt:
+        return jsonify({"status": "error", "reply": "กรุณาพิมพ์ข้อความหรือกดไมค์พูดก่อนค่ะ"}), 400
+    real_reply = _unified_girl_cli_reply(user_prompt)
+    print(f"\n[Termux Log - ช่องที่ 1 Bot Core]\n{real_reply}\n")
+    return jsonify({"status": "success", "reply": real_reply, "response": real_reply, "bridge_response": real_reply})
 
 @app.route('/api/ai', methods=['POST'])
 @app.route('/api/ai-control', methods=['POST'])
@@ -393,7 +482,7 @@ def ai_bridge():
 def ai_control():
     data = request.get_json(silent=True) or {}
     prompt = data.get('prompt') or data.get('message') or data.get('command') or data.get('text') or ''
-    real_reply = think_like_bot(prompt)
+    real_reply = _ask_real_bot(prompt, 'WebUI')
     print(f"\n[Termux Log - ช่องที่ 2 บอทตัวน้อย]\n{real_reply}\n")
     return jsonify({"status": "success", "output": real_reply, "response": real_reply, "reply": real_reply})
 
@@ -410,12 +499,32 @@ def workspace_agent():
 @app.route('/api/shell', methods=['POST'])
 def termux_shell():
     data = request.get_json(silent=True) or {}
+    cmd = str(data.get('cmd') or '').strip()
+    if not cmd:
+        return jsonify({"status": "success", "output": ""})
     try:
-        res = subprocess.check_output(data.get('cmd', ''), shell=True, stderr=subprocess.STDOUT, text=True, timeout=5)
+        import girl_cli_bot as gcb
+        if hasattr(gcb, "is_shell_command") and hasattr(gcb, "run_shell_cmd"):
+            ok, real_cmd = gcb.is_shell_command(cmd)
+            if ok and real_cmd:
+                res = gcb.run_shell_cmd(real_cmd)
+                return jsonify({"status": "success", "output": res})
+            res = _unified_girl_cli_reply(cmd)
+            print(f"\n[Termux Log - Web CLI Bot]\n{res}\n")
+            return jsonify({"status": "success", "output": res})
+    except Exception:
+        pass
+    try:
+        res = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT, text=True, timeout=8)
+    except subprocess.CalledProcessError as e:
+        if e.returncode == 127 and not cmd.startswith(("/", "./", "~")):
+            res = _unified_girl_cli_reply(cmd)
+        else:
+            out_txt = (e.output or "").strip()
+            res = (out_txt + "\n" if out_txt else "") + f"Command '{cmd}' returned non-zero exit status {e.returncode}."
     except Exception as e:
         res = str(e)
     return jsonify({"status": "success", "output": res})
-
 @app.route('/api/home-files', methods=['GET'])
 def home_files():
     home_dir = os.path.expanduser('~')
@@ -436,7 +545,131 @@ def find_port(start=9510):
                 continue
     return start
 
+
+
+KEY_4_SPECS = [
+    ("gemini", "GEMINI", ["GEMINI_API_KEY"]),
+    ("groq", "GROQ", ["OPENAI_API_KEY"]),
+    ("openrouter", "OPENROUTER", ["OPENROUTER_API_KEY"]),
+    ("github", "GITHUB", ["GITHUB_MODELS_API_KEY"]),
+]
+ACTIVE_KEY_FILE = os.path.join(BOT_DIR, ".active_ai_key")
+
+def _load_env_4keys():
+    env_p = os.path.join(BOT_DIR, ".gemini_local.env")
+    if os.path.exists(env_p):
+        with open(env_p, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if s and not s.startswith("#") and "=" in s:
+                    k, v = s.split("=", 1)
+                    k = k.strip()
+                    v = v.strip().strip('"').strip("'")
+                    if k and not os.environ.get(k):
+                        os.environ[k] = v
+
+def _get_4keys_status():
+    _load_env_4keys()
+    items = []
+    for kid, label, envs in KEY_4_SPECS:
+        ready = any((os.environ.get(e) or "").strip() for e in envs)
+        items.append({"id": kid, "label": label, "ready": bool(ready)})
+    selected = ""
+    if os.path.exists(ACTIVE_KEY_FILE):
+        try:
+            selected = open(ACTIVE_KEY_FILE, "r", encoding="utf-8").read().strip().lower()
+        except Exception:
+            selected = ""
+    ready_ids = [x["id"] for x in items if x["ready"]]
+    if selected not in [x["id"] for x in items]:
+        selected = ready_ids[0] if ready_ids else "gemini"
+    return {"selected": selected, "all_ready": len(ready_ids) == len(KEY_4_SPECS), "keys": items}
+
+def _get_selected_4key():
+    return _get_4keys_status().get("selected") or "gemini"
+
+@app.route('/api/key-status', methods=['GET'])
+def api_key_status():
+    return jsonify(_get_4keys_status())
+
+@app.route('/api/select-key', methods=['POST'])
+def api_select_key():
+    data = request.get_json(silent=True) or {}
+    kid = (data.get("key") or "").strip().lower()
+    valid_ids = [x[0] for x in KEY_4_SPECS]
+    if kid not in valid_ids:
+        return jsonify({"ok": False, "error": "invalid_key"}), 400
+    st = _get_4keys_status()
+    target = next((x for x in st["keys"] if x["id"] == kid), None)
+    if not target or not target["ready"]:
+        return jsonify({"ok": False, "error": "key_not_ready", "status": st}), 400
+    with open(ACTIVE_KEY_FILE, "w", encoding="utf-8") as f:
+        f.write(kid)
+    return jsonify({"ok": True, "status": _get_4keys_status()})
+
+@app.route('/api/cli-banner', methods=['GET'])
+def cli_banner():
+    now = datetime.now()
+    thai_days = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']
+    wday = thai_days[now.weekday()]
+    buddhist_yy = str((now.year + 543) % 100).zfill(2)
+    date_part = f"{wday} {now.strftime('%d-%m-%y')}/{buddhist_yy}"
+
+    days_val = "?"
+    temp_str = ""
+    import os as _os
+    all_mem_path = "/storage/emulated/0/Dev/ai_girl_bot/ALL_ADMIN_AND_BOT_MEMORY.txt"
+    mem_json_path = "/storage/emulated/0/Dev/ai_girl_bot/memory.json"
+    all_mem_bytes = _os.path.getsize(all_mem_path) if _os.path.exists(all_mem_path) else 0
+    mem_json_bytes = _os.path.getsize(mem_json_path) if _os.path.exists(mem_json_path) else 0
+    total_mem_bytes = all_mem_bytes + mem_json_bytes
+    mem_str = f"{all_mem_bytes / (1024 * 1024):.2f}MB" if all_mem_bytes > 0 else "0.00MB"
+    bot_msg = "พร้อมรับคำสั่งค่ะป๋า! 💖"
+
+    try:
+        import girl_cli_bot as gcb
+        if hasattr(gcb, "load_memory"):
+            m = gcb.load_memory() or {}
+            if hasattr(gcb, "calculate_age_days"):
+                d_calc = gcb.calculate_age_days(m.get("birth_date", "2026-11-11"))
+                if d_calc is not None and str(d_calc).strip():
+                    days_val = str(d_calc)
+        for fn_name in ("get_weather", "get_temp", "fetch_temp", "read_temp"):
+            if hasattr(gcb, fn_name):
+                try:
+                    t_res = getattr(gcb, fn_name)()
+                    if t_res:
+                        s = str(t_res).strip()
+                        temp_str = s if ("°C" in s or "C" in s) else f"+{s}°C"
+                        break
+                except Exception:
+                    pass
+        for m_name in ("get_memory_size_str", "format_mem_size", "mem_size_str"):
+            if hasattr(gcb, m_name):
+                try:
+                    ms = getattr(gcb, m_name)()
+                    if ms:
+                        mem_str = str(ms)
+                        break
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+    head_temp = f"{temp_str} " if temp_str else ""
+    lines = [
+        "----------------------------------------",
+        f"☀️{head_temp}{date_part} *{days_val} D* *M {mem_str}*",
+        f"🤖 : {bot_msg}",
+        "----------------------------------------",
+    ]
+    return jsonify({
+        "all_mem_bytes": all_mem_bytes,
+        "mem_json_bytes": mem_json_bytes,
+        "total_mem_bytes": total_mem_bytes,"status": "success", "banner": chr(10).join(lines)})
 if __name__ == '__main__':
-    port = find_port(9510)
-    print(f"🚀 ระบบ 3 ท่อสมบูรณ์ (พร้อม Workspace AI Agent ช่องที่ 3) ลุยที่: http://localhost:{port}")
-    app.run(host='0.0.0.0', port=port, debug=False)
+    preferred = 18890
+    port = 18890
+    debug_on = str(os.environ.get('BOT_DEBUG', '1')).strip().lower() in ('1', 'true', 'yes', 'on')
+    print(f"🚀 Ai_girl_bot Web พร้อมใช้งานที่: http://127.0.0.1:{port} (debug={debug_on})")
+    app.run(host='0.0.0.0', port=port, debug=debug_on, use_reloader=False)
