@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ai_girl_bot</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #111; color: #eee; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mode-group { display: inline-flex; background: #111; border: 1px solid #383838; border-radius: 8px; padding: 2px; gap: 2px; }
+    .mode-btn { background: transparent; color: #bbb; border: none; padding: 7px 11px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    .mode-btn.active { background: #2563eb; color: #fff; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #444; font-size: 15px; }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    .form-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-start; }
+    .form-actions .send-btn { margin-left: auto; }
+    textarea#prompt-input { width: 100%; box-sizing: border-box; min-height: 76px; max-height: 220px; resize: vertical; padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; font-size: 15px; line-height: 1.45; font-family: inherit; }
+    button.send-btn { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.mic.listening { background: #eab308; color: #111; border: none; }
+    button.spk-btn { min-width: 52px; font-size: 18px; line-height: 1; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+    button.spk-btn.off { background: #dc2626; color: #fff; border: 1px solid #f87171; }
+    button.spk-btn.on { background: #16a34a; color: #fff; border: 1px solid #4ade80; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0d0d0d; padding: 12px; border-radius: 8px; line-height: 1.5; }
+    pre.cli-view { font-family: monospace; color: #86efac; border: 1px solid #1f3a29; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <form id="chat-form">
+      <textarea id="prompt-input" rows="3" placeholder="พิมพ์ข้อความ คำสั่งยาวๆ หรือกดไมค์พูด..." required></textarea>
+      <div class="form-actions">
+        <button id="mic-btn" class="mic" type="button" aria-label="ไมโครโฟน">🎤</button>
+        <button id="tts-btn" class="spk-btn off" type="button" aria-label="ลำโพง">🔇</button>
+        <button class="send-btn" type="submit">ส่ง</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <strong id="result-label">ผลลัพธ์:</strong>
+    <pre id="result-box">กำลังโหลดสถานะ...</pre>
+  </div>
+  <script>
+    const input = document.getElementById('prompt-input');
+    const box = document.getElementById('result-box');
+    const label = document.getElementById('result-label');
+    const form = document.getElementById('chat-form');
+    const micBtn = document.getElementById('mic-btn');
+    const ttsBtn = document.getElementById('tts-btn');
+
+    let speakOn = false;
+    let cliBannerText = '';
+
+    async function loadCliBanner() {
+      try {
+        const res = await fetch('/api/cli-banner');
+        const data = await res.json();
+        if (data && data.banner) {
+          cliBannerText = String(data.banner);
+          if (box.textContent === 'กำลังโหลดสถานะ...' || box.textContent === 'รอคำสั่ง...') {
+            box.textContent = cliBannerText;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function syncModeUI() {
+      label.textContent = 'ผลลัพธ์:';
+      input.placeholder = 'พิมพ์ข้อความ คำสั่งยาวๆ หรือกดไมค์พูด...';
+      box.classList.add('cli-view');
+      if (cliBannerText && (box.textContent === 'กำลังโหลดสถานะ...' || box.textContent === 'รอคำสั่ง...')) {
+        box.textContent = cliBannerText;
+      }
+    }
+
+    function syncSpeakerUI() {
+      if (speakOn) {
+        ttsBtn.className = 'spk-btn on';
+        ttsBtn.textContent = '🔊';
+      } else {
+        ttsBtn.className = 'spk-btn off';
+        ttsBtn.textContent = '🔇';
+      }
+    }
+
+    function pickThaiVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => (v.lang || '').toLowerCase().startsWith('th')) || null;
+    }
+
+    function speakReply(text) {
+      if (!speakOn || !text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).slice(0, 800));
+        const thVoice = pickThaiVoice();
+        if (thVoice) u.voice = thVoice;
+        u.lang = 'th-TH';
+        u.rate = 1.0;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => pickThaiVoice();
+    }
+
+    ttsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      speakOn = !speakOn;
+      syncSpeakerUI();
+      if (speakOn) {
+        speakReply('เปิดลำโพงแล้วค่ะ');
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      }
+    });
+
+    syncSpeakerUI();
+    syncModeUI();
+    loadCliBanner();
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      const rec = new SR();
+      rec.lang = 'th-TH';
+      rec.continuous = true;
+      rec.interimResults = true;
+      let isListening = false;
+      let finalTranscript = '';
+      let silenceTimer = null;
+      let maxWaitTimer = null;
+      const SILENCE_WAIT_MS = 3500;
+      const INITIAL_WAIT_MS = 12000;
+
+      function clearMicTimers() {
+        if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+        if (maxWaitTimer) { clearTimeout(maxWaitTimer); maxWaitTimer = null; }
+      }
+
+      function finishListeningAndSend() {
+        isListening = false;
+        clearMicTimers();
+        micBtn.classList.remove('listening');
+        try { rec.stop(); } catch (e) {}
+        const textToSend = (input.value || finalTranscript || '').trim();
+        if (textToSend) {
+          input.value = textToSend;
+          form.requestSubmit();
+        }
+      }
+
+      micBtn.addEventListener('click', () => {
+        if (isListening) {
+          finishListeningAndSend();
+          return;
+        }
+        isListening = true;
+        finalTranscript = '';
+        input.value = '';
+        micBtn.classList.add('listening');
+        box.textContent = 'กำลังฟังเสียง... พูดได้ยาวๆ เลยค่ะ (หยุดพูด 3.5 วินาที หรือกดไมค์ซ้ำเพื่อส่ง)';
+        clearMicTimers();
+        maxWaitTimer = setTimeout(() => {
+          if (isListening) finishListeningAndSend();
+        }, INITIAL_WAIT_MS);
+        try { rec.start(); } catch (e) {}
+      });
+
+      rec.onresult = (e) => {
+        let interim = '';
+        let rebuiltFinal = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const piece = (e.results[i][0] && e.results[i][0].transcript) || '';
+          if (e.results[i].isFinal) {
+            rebuiltFinal += piece;
+          } else {
+            interim += piece;
+          }
+        }
+        finalTranscript = rebuiltFinal;
+        input.value = (finalTranscript + interim).trim();
+        clearMicTimers();
+        silenceTimer = setTimeout(() => {
+          if (isListening) finishListeningAndSend();
+        }, SILENCE_WAIT_MS);
+      };
+
+      rec.onend = () => {
+        if (isListening) {
+          try { rec.start(); } catch (e) {
+            isListening = false;
+            clearMicTimers();
+            micBtn.classList.remove('listening');
+          }
+        } else {
+          clearMicTimers();
+          micBtn.classList.remove('listening');
+        }
+      };
+
+      rec.onerror = (ev) => {
+        if (ev && ev.error === 'no-speech' && isListening) return;
+        isListening = false;
+        clearMicTimers();
+        micBtn.classList.remove('listening');
+      };
+    } else {
+      micBtn.addEventListener('click', () => {
+        box.textContent = 'เบราว์เซอร์นี้ไม่รองรับไมค์ผ่านเว็บ ลองเปิดใน Chrome หรือพิมพ์ข้อความได้เลยค่ะ';
+      });
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (input.value.trim()) form.requestSubmit();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = input.value;
+      box.textContent = 'กำลังประมวลผล...';
+      try {
+        const res = await fetch('/api/shell', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cmd: val })
+        });
+        const data = await res.json();
+        const out = (data.output !== undefined && data.output !== null) ? String(data.output) : JSON.stringify(data, null, 2);
+        const finalText = out || '(ไม่มีผลลัพธ์ออกทาง stdout)';
+        box.textContent = (cliBannerText ? cliBannerText + "\n\n" : "") + finalText;
+        if (speakOn && out) speakReply(out);
+      } catch (err) {
+        box.textContent = String(err);
+      }
+    });
+  </script>
+</body>
+</html>

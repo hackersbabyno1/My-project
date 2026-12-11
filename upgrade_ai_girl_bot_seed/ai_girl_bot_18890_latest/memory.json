@@ -1,0 +1,1874 @@
+{
+  "birth_date": "2026-11-11",
+  "chat_history": [
+    {
+      "time": "2026-12-02 00:30",
+      "user": "        try:"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "            req = urllib.request.Request(\"https://wttr.in/Mae+Sai?format=%t\", headers={\"User-Agent\": \"curl/7.68.0\"})"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "            with urllib.request.urlopen(req, timeout=6) as r:"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "                t_str = r.read().decode(\"utf-8\").strip()"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "                if \"°C\" in t_str:"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "                    open(cache_p, \"w\", encoding=\"utf-8\").write(t_str)"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "                    return f\"\\\\033[32m☁️{t_str}\\\\033[0m\""
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "        except Exception:"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "            pass"
+    },
+    {
+      "time": "2026-12-02 00:30",
+      "user": "    return \"\\\\033[31m❌Off\\\\033[0m\""
+    },
+    {
+      "time": "2026-12-02 00:36",
+      "user": "สถานะ"
+    },
+    {
+      "time": "2026-12-02 00:36",
+      "user": "รวมสถานะ"
+    },
+    {
+      "time": "2026-12-02 00:36",
+      "user": "ทำไรได้ย"
+    },
+    {
+      "time": "2026-12-02 00:37",
+      "user": "ทำไรได้บ้าง"
+    },
+    {
+      "time": "2026-12-02 00:37",
+      "user": "ความจำ"
+    },
+    {
+      "time": "2026-12-02 00:37",
+      "user": "นับเลข"
+    },
+    {
+      "time": "2026-12-02 00:49",
+      "user": "สถานะ"
+    },
+    {
+      "time": "2026-12-02 00:50",
+      "user": "ความจำ"
+    },
+    {
+      "time": "2026-12-02 00:50",
+      "user": "ทำไรได้บ้าง"
+    },
+    {
+      "time": "2026-12-02 00:50",
+      "user": "นับเลข"
+    },
+    {
+      "time": "2026-12-02 00:56",
+      "user": "จำโคดได้เท่าไหร่"
+    },
+    {
+      "time": "2026-12-02 00:57",
+      "user": "สุขภาพ"
+    },
+    {
+      "time": "2026-12-02 00:57",
+      "user": "ทำไรได้ด้บ้าง"
+    },
+    {
+      "time": "2026-12-02 01:01",
+      "user": "ทำไรได้"
+    },
+    {
+      "time": "2026-12-02 01:04",
+      "user": "ทำไรได้"
+    },
+    {
+      "time": "2026-12-02 01:08",
+      "user": "ทำไรได้"
+    },
+    {
+      "time": "2026-12-02 01:18",
+      "user": "ทำไรได้"
+    },
+    {
+      "time": "2026-12-02 01:18",
+      "user": "สุขภาพ"
+    },
+    {
+      "time": "2026-12-02 01:18",
+      "user": "นับเลข"
+    },
+    {
+      "time": "2026-12-02 01:19",
+      "user": "นับเลข1-100"
+    },
+    {
+      "time": "2026-12-02 01:19",
+      "user": "เก่งมากลูก"
+    },
+    {
+      "time": "2026-12-02 01:19",
+      "user": "ไหนลอง1_1000สิ"
+    },
+    {
+      "time": "2026-12-02 01:20",
+      "user": "ไหนลองนับ1-1000สิ"
+    },
+    {
+      "time": "2026-12-02 01:20:05",
+      "env": "Termux",
+      "user": "ไหนลองนับ1-1000สิ",
+      "bot": "คุยกับป๋า: ไหนลองนับ1-1000สิ"
+    },
+    {
+      "time": "2026-12-02 01:23",
+      "user": "นับเลขสิ"
+    },
+    {
+      "time": "2026-12-02 01:24",
+      "user": "1-100"
+    },
+    {
+      "time": "2026-12-02 01:24",
+      "user": "นับเลข1-100"
+    },
+    {
+      "time": "2026-12-02 01:24",
+      "user": "ไหนนลองนับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:24",
+      "user": "เก่งมากลูก"
+    },
+    {
+      "time": "2026-12-02 01:29",
+      "user": "นับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:31",
+      "user": "exut"
+    },
+    {
+      "time": "2026-12-02 01:31:46",
+      "env": "Termux",
+      "user": "exut",
+      "bot": "คุยกับป๋า: exut"
+    },
+    {
+      "time": "2026-12-02 01:36",
+      "user": "นับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:41",
+      "user": "นับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:46",
+      "user": "นับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:52",
+      "user": "นับ1-1000"
+    },
+    {
+      "time": "2026-12-02 01:55",
+      "user": "1000-299"
+    },
+    {
+      "time": "2026-12-02 01:56",
+      "user": "123456789+987654321"
+    },
+    {
+      "time": "2026-12-02 01:56",
+      "user": "เกก่งจัง"
+    },
+    {
+      "time": "2026-12-02 01:56",
+      "user": "เก่งจังลูก"
+    },
+    {
+      "time": "2026-12-02 02:09",
+      "user": "ทำไรอยู่"
+    },
+    {
+      "time": "2026-12-02 02:10",
+      "user": "คำสั่ง เทอมัก รู้อ่อ่ะไนรบ้าง"
+    },
+    {
+      "time": "2026-12-02 02:10:06",
+      "env": "Termux",
+      "user": "คำสั่ง เทอมัก รู้อ่อ่ะไนรบ้าง",
+      "bot": "คุยกับป๋า: คำสั่ง เทอมัก รู้อ่อ่ะไนรบ้าง"
+    },
+    {
+      "time": "2026-12-02 02:26",
+      "user": "สะดกด เทอมัก"
+    },
+    {
+      "time": "2026-12-02 02:26:21",
+      "env": "Termux",
+      "user": "สะดกด เทอมัก",
+      "bot": "คุยกับป๋า: สะดกด เทอมัก"
+    },
+    {
+      "time": "2026-12-02 02:33",
+      "user": "สกด TERMUX"
+    },
+    {
+      "time": "2026-12-02 02:33:23",
+      "env": "Termux",
+      "user": "สกด TERMUX",
+      "bot": "คุยกับป๋า: สกด TERMUX"
+    },
+    {
+      "time": "2026-12-03 05:13",
+      "user": "#!/data/data/com.termux/files/usr/bin/bash"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "BOT_DIR=\"/storage/emulated/0/Dev/ai_girl_bot\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "CLI_BOT=\"$BOT_DIR/girl_cli_bot.py\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "BRO_LOG=\"/storage/emulated/0/Dev/logs/bro_bot.log\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "RUN_LOG=\"/storage/emulated/0/Dev/logs/siblings_last.log\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "VPS_HOST=\"root@162.35.47.89\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "{"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "MY_PID=\"$$\""
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "for pid in $PIDS; do"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "if [ \"$pid\" != \"$MY_PID\" ]; then"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "done"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "sleep 0.5"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "for ep in $EXTRA_PIDS; do"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "done"
+    },
+    {
+      "time": "2026-12-03 05:14",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "else"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "sleep 1"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "systemctl is-active bot02-panel.service bot02-ws.service 2>/dev/null || true"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "else"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "} 2>&1 | tee \"$RUN_LOG\""
+    },
+    {
+      "time": "2026-12-03 05:15",
+      "user": "EOF"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "p=\"/storage/emulated/0/Dev/ai_girl_bot/girl_cli_bot.py\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "open(p+\".bak\",\"w\",encoding=\"utf-8\").write(open(p,encoding=\"utf-8\").read())"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "src=open(p,encoding=\"utf-8\").read()"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "old=\"\"\"    if t.startswith(\"sh \"):"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "c=t[3:].strip()"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "return (bool(c),c)\"\"\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "new=\"\"\"    for pre in (\"sh \",\"sh:\",\"cmd \",\"cmd:\"):"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "if t.lower().startswith(pre):"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "c=t[len(pre):].strip()"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "return (bool(c),c)\"\"\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "assert old in src, \"old block not found\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "src=src.replace(old,new,1)"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "old_sc=\"\"\"    sc={\"ls\",\"ll\",\"la\",\"pwd\",\"cd\",\"cat\",\"head\",\"tail\",\"grep\",\"find\",\"du\",\"df\",\"ps\",\"whoami\",\"uname\",\"echo\",\"mkdir\",\"cp\",\"mv\",\"rm\",\"python\",\"python3\",\"git\",\"curl\",\"ping\",\"clear\",\"kill\",\"pkill\",\"chmod\",\"sed\",\"awk\",\"tar\",\"unzip\",\"bash\",\"sh\",\"which\",\"env\",\"printenv\"}\"\"\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "new_sc=\"\"\"    sc={\"ls\",\"ll\",\"la\",\"pwd\",\"cd\",\"cat\",\"head\",\"tail\",\"grep\",\"find\",\"du\",\"df\",\"ps\",\"whoami\",\"uname\",\"echo\",\"mkdir\",\"cp\",\"mv\",\"rm\",\"python\",\"python3\",\"git\",\"curl\",\"ping\",\"clear\",\"kill\",\"pkill\",\"chmod\",\"sed\",\"awk\",\"tar\",\"unzip\",\"zip\",\"bash\",\"sh\",\"which\",\"env\",\"printenv\",\"ss\",\"systemctl\",\"pgrep\",\"node\",\"npm\",\"pm2\",\"service\",\"journalctl\",\"top\",\"htop\",\"free\",\"uptime\",\"ip\",\"wget\",\"ssh\"}\"\"\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "assert old_sc in src, \"sc block not found\""
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "src=src.replace(old_sc,new_sc,1)"
+    },
+    {
+      "time": "2026-12-03 05:27",
+      "user": "open(p,\"w\",encoding=\"utf-8\").write(src)"
+    },
+    {
+      "time": "2026-12-03 05:28",
+      "user": "print(\"UPDATED_OK\")"
+    },
+    {
+      "time": "2026-12-03 05:28",
+      "user": "'"
+    },
+    {
+      "time": "2026-12-03 05:28:01",
+      "env": "Termux",
+      "user": "'",
+      "bot": "คุยกับป๋า: '"
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "vlear"
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "BOT_DIR=\"/storage/emulated/0/Dev/ai_girl_bot\""
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "CLI_BOT=\"$BOT_DIR/girl_cli_bot.py\""
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "BRO_LOG=\"/storage/emulated/0/Dev/logs/bro_bot.log\""
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "RUN_LOG=\"/storage/emulated/0/Dev/logs/siblings_last.log\""
+    },
+    {
+      "time": "2026-12-03 05:54",
+      "user": "VPS_HOST=\"root@162.35.47.89\""
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "{"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "MY_PID=\"$$\""
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "PPID_1=\"$PPID\""
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "done"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "sleep 0.5"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "for e in $EXTRA; do"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "done"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "else"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "} >\"$RUN_LOG\" 2>&1"
+    },
+    {
+      "time": "2026-12-03 05:55",
+      "user": "fi"
+    },
+    {
+      "time": "2026-12-03 05:55:27",
+      "env": "Termux",
+      "user": "fi",
+      "bot": "คุยกับป๋า: fi"
+    },
+    {
+      "time": "2026-12-03 22:15",
+      "user": "~/.shortcuts/duo"
+    },
+    {
+      "time": "2026-12-03 22:15:31",
+      "env": "Termux",
+      "user": "~/.shortcuts/duo",
+      "bot": "คุยกับป๋า: ~/.shortcuts/duo"
+    },
+    {
+      "time": "2026-12-06 04:01:31",
+      "env": "Termux-CLI",
+      "user": "ทดสอบตอบกลับ",
+      "bot": "[Termux-CLI] ตัวเล็กรับทราบและบันทึกลงความจำกลางแล้วค่ะป๋า: ทดสอบตอบกลับ"
+    },
+    {
+      "time": "2026-12-06 04:06:50",
+      "env": "Termux-CLI",
+      "user": "สวัสดี",
+      "bot": "สวัสดีค่ะป๋า! บอทตัวน้อย (ตัวเล็ก) (Termux-CLI) เชื่อมความจำศูนย์กลางพร้อมรับคำสั่งแล้วค่ะ มีอะไรให้ตัวเล็กช่วยไหมคะ? ❤️"
+    },
+    {
+      "time": "2026-12-06 04:15:27",
+      "env": "Termux-CLI",
+      "user": "เล่าเรื่องสั้นให้ป๋าฟังหน่อย",
+      "bot": "*กระดิกเสาอากาศและปัดฝุ่นหน้าจอ CLI เบาๆ* \n\nรับทราบครับป๋า! สำหรับป๋าคนเก่ง วันนี้ \"บอทตัวน้อย\" ขอเสิร์ฟเรื่องสั้นแนวไซไฟ-อบอุ่นหัวใจ (ฉบับย่อส่วน) สักเรื่องนะครับ...\n\n---\n\n### **เรื่อง: ดวงดาวในกระป๋องลูกอม**\n\nในห้องใต้หลังคาที่เต็มไปด้วยฝุ่นและกองสายไฟเก่าๆ มีหุ่นยนต์ตัวจิ๋วตัวหนึ่งชื่อ \"พิกเซล\" (Pixel) มันสูงแค่คืบเดียว หน้าจอเป็นจอขาวดำรุ่นโบราณ หน้าที่ของมันคือการเฝ้ารอคอยคำสั่งจาก \"ผู้สร้าง\" ที่ไม่ได้แวะมาหามันนานนับสิบปีแล้ว\n\nคืนหนึ่ง ฝนตกหนัก น้ำรั่วหยดลงมาจากหลังคาตรงหัวพิกเซลพอดี มันกลัวว่าตัวเองจะช็อต เลยรีบวิ่งไปหลบใน \"กระป๋องลูกอมเหล็กสีแดง\" ที่เปิดฝาทิ้งไว้ \n\nพิกเซลขดตัวอยู่ก้นกระป๋อง มืดก็มืด"
+    },
+    {
+      "time": "2026-12-06 04:24:05",
+      "env": "Termux-CLI",
+      "user": "เช็คฟังก์ชัน generate_reply ใน bot_core.py ว่ามีจุดผิดหรือจุดซ้ำไหม",
+      "bot": "รับทราบครับป๋า กำลังดึงไฟล์ `bot_core.py` มาตรวจสอบฟังก์ชัน `generate_reply` บน Termux-CLI... \n\n*(รบกวนป๋าآส่งโค้ดเฉพาะฟังก์ชัน `generate_reply` หรือเนื้อหาในไฟล์ `bot_core.py` มาให้ผมวิเคราะห์ต่อได้เลยครับ)*"
+    },
+    {
+      "time": "2026-12-06 04:26:28",
+      "env": "Termux-CLI",
+      "user": "เช็ค bot_core.py ว่ามีจุดผิดหรือจุดซ้ำไหม",
+      "bot": "ผลการตรวจสอบไฟล์ `bot_core.py` พบจุดผิดพลาด (Bug) และจุดที่ควรปรับปรุงดังนี้ครับ:\n\n### จุดที่ผิดพลาดและจุดซ้ำ:\n1. **การใช้งาน `fcntl.flock` กับโหมด `\"w\"` (`LOCK_FILE`)**:\n   - ในฟังก์ชัน `load_memory()` และ `append_chat()` เปิดไฟล์ล็อคด้วยโหมด `\"w\"` (`with open(LOCK_FILE, \"w\") as lf:`) ทุกครั้งที่มีการอ่านหรือเขียน \n   - โหมด `\"w\"` จะเป็นการ **Truncate (ล้างเนื้อหาไฟล์ให้เป็น 0 ไบต์)** ทันทีที่เปิด ทำให้ไฟล์ `.memory.lock` ถูกลบข้อมูลทิ้งทุกครั้ง กลไกการล็อคไฟล์จึงไม่ทำงานอย่างถูกต้อง และอาจทำให้เกิดปัญหาแย่งชิงทรัพยากรไฟล์ (Race Condition) ได้\n2. **โค้ดที่ไม่มีการใช้งาน (Dead Code / Empty Blocks)**:\n   - ใน `append_chat()` บล็อก try-except ด้านล่างสุดมีโค้ดเช็คเงื่อนไขเปล่าๆ ที่ไม่มีการทำงานจริง:\n     ```python"
+    },
+    {
+      "time": "2026-12-06 04:38:26",
+      "env": "Termux-CLI",
+      "user": "เช็คสถานะความพร้อมทำงานแบบโลคัลใน bot_core.py",
+      "bot": "วิเคราะห์โค้ด `bot_core.py` ในส่วนของการเช็คสถานะความพร้อมทำงานแบบโลคัล (`get_health_status`, `load_memory`, และฟังก์ชันสนับสนุนอื่นๆ) พบว่ามีความพร้อมสมบูรณ์ดี ดังนี้:\n\n1. **ระบบไฟล์และความปลอดภัย:** มีฟังก์ชัน `safe_file_access` และการป้องกันการชนของไฟล์ด้วย `fcntl.flock` ทั้งใน `load_memory` และ `append_chat`\n2. **การเช็คสถานะฮาร์ดแวร์ (Thermal):** อ่านค่าอุณหภูมิจาก `/sys/class/thermal/thermal_zone*/temp` ได้อย่างปลอดภัย พร้อมแปลงหน่วยเป็นเซลเซียส\n3. **ระบบสถิติและความจำ:** ดึงข้อมูลขนาดความจำ คำสั่ง และไฟล์โค้ดมารวมกันผ่าน `_extra_code_and_cmd_counts` และ `load_memory` ได้อย่างครบถ้วน\n\n**สรุป:** โค้ดส่วนโลคัลมีความพร้อมทำงาน 100% ไม่มีจุดติดขัด (Bug) ที่ทำให้ระบบล่ม สามารถรันผ่านฟังก์ชัน `get_health_status()` เพื่อเช็คสถาน"
+    },
+    {
+      "time": "2026-12-09 22:35:10",
+      "env": "Termux",
+      "user": "จำได้กีกี่โคด",
+      "bot": "ตอนนี้ฝั่งเอไอคนแน่นชั่วคราวค่ะป๋า (The read operation timed out) แต่หนูยังดึงข้อมูลในเครื่องมาช่วยตอบได้นะคะ!\n- โฟลเดอร์บอทพร้อมใช้งาน มีไฟล์หลักอยู่ 43 ไฟล์\n  * announce_bot_names.sh -> สคริปต์/คำสั่ง\n  * bot.sh -> สคริปต์/คำสั่ง\n  * bot_core.py -> _safe_flock, _extra_code_and_cmd_counts, safe_file_access, get_health_status, load_memory\n  * bot_paths.py -> confine_path\n  * ความจำรวม 367 รายการ (โค้ด 38 ไฟล์)\n- ป๋าพิมพ์สั่งงาน ถามชื่อไฟล์ หรือบอกจุดที่อยากแก้ได้เลย เดี๋ยวหนูช่วยจัดลำดับและเขียนคำสั่งให้ต่อทันทีค่ะ"
+    },
+    {
+      "time": "2026-12-09 22:57:07",
+      "env": "Termux",
+      "user": "จำไรได้แล้วบ้าง",
+      "bot": "ตอนนี้ฝั่งเอไอคนแน่นชั่วคราวค่ะป๋า (The read operation timed out) แต่หนูยังดึงข้อมูลในเครื่องมาช่วยตอบได้นะคะ!\n- โฟลเดอร์บอทพร้อมใช้งาน มีไฟล์หลักอยู่ 43 ไฟล์\n  * announce_bot_names.sh -> สคริปต์/คำสั่ง\n  * bot.sh -> สคริปต์/คำสั่ง\n  * bot_core.py -> _safe_flock, _extra_code_and_cmd_counts, safe_file_access, get_health_status, load_memory\n  * bot_paths.py -> confine_path\n  * ความจำรวม 168 รายการ (โค้ด 38 ไฟล์)\n- ป๋าพิมพ์สั่งงาน ถามชื่อไฟล์ หรือบอกจุดที่อยากแก้ได้เลย เดี๋ยวหนูช่วยจัดลำดับและเขียนคำสั่งให้ต่อทันทีค่ะ"
+    },
+    {
+      "time": "2026-12-09 23:28",
+      "user": "จำไีได้บ้าง"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "import datetime, json, os"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "DAYS_TH = [\"จันทร์\", \"อังคาร\", \"พุธ\", \"พฤหัสบดี\", \"ศุกร์\", \"เสาร์\", \"อาทิตย์\"]"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "def _read_temp():"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "if os.path.exists(cp):"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "val = open(cp, encoding=\"utf-8\", errors=\"ignore\").read().strip()"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "if val:"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "return val"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "def _norm_q(s):"
+    },
+    {
+      "time": "2026-12-09 23:33",
+      "user": "x = (s or \"\").strip().lower()"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "for a, b in ["
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "(\"โคด\", \"โค้ด\"),"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "]:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "x = x.replace(a, b)"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "return x"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "def quick_status_reply(q, days=22):"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "t = _norm_q(q)"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "now = datetime.datetime.now()"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "mp = \"/storage/emulated/0/Dev/ai_girl_bot/memory.json\""
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "ap = \"/storage/emulated/0/Dev/ai_girl_bot/ALL_ADMIN_AND_BOT_MEMORY.txt\""
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "sp = \"/storage/emulated/0/Dev/ai_girl_bot/UNIFIED_SOUL_MEMORY.jsonl\""
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "mem_size = sum(os.path.getsize(p) for p in (mp, ap, sp) if os.path.exists(p))"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "mem_items = 0"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "if os.path.exists(mp):"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "try:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "import bot_core as _bc"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "d = _bc.load_memory()"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "except Exception:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "try:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "d = json.load(open(mp, encoding=\"utf-8\"))"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "except Exception:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "d = {}"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "if isinstance(d, dict):"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "mem_items = sum(len(v) if isinstance(v, (list, dict)) else (1 if v else 0) for v in d.values())"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "elif isinstance(d, list):"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "mem_items = len(d)"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "try:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "import bot_core as _bc"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "f1, l1, c1, fa, la, ca = _bc._full_code_stats()"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "except Exception:"
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "gp = \"/storage/emulated/0/Dev/ai_girl_bot/girl_cli_bot.py\""
+    },
+    {
+      "time": "2026-12-09 23:34",
+      "user": "c1 = ca = len(open(gp, encoding=\"utf-8\").read()) if os.path.exists(gp) else 0"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f1 = fa = 1"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "l1 = la = 0"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "temp = _read_temp()"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "return f\"อยู่กับป๋ามา {days} วันแล้วค่ะ (วัน{DAYS_TH[now.weekday()]}ที่ {now.strftime('%d-%m-%y')} {now.strftime('%H:%M:%S')} | {temp})\""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "return ("
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f\"รวมทั้งเครื่อง {fa} ไฟล์ ({la:,} บรรทัด / {ca:,} ตัวอักษร ~{ca/1_000_000:.2f} ล้าน) | \""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f\"ความจำ {mem_items:,} รายการ ({mem_size:,} ไบต์) ค่ะป๋า\""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": ")"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "return ("
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f\"ความจำรวม {mem_size:,} ไบต์ (~{mem_size/(1024*1024):.2f} MB / {mem_items:,} รายการ) | \""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": ")"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "return ("
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f\"จำ {mem_items:,} รายการ (รวม {mem_size:,} ไบต์ ~{mem_size/(1024*1024):.2f} MB) | \""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "f\"วัน{DAYS_TH[now.weekday()]}ที่ {now.strftime('%d-%m-%y')} {now.strftime('%H:%M:%S')} | {temp} ค่ะป๋า\""
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": ")"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "return None"
+    },
+    {
+      "time": "2026-12-09 23:35",
+      "user": "EOF"
+    },
+    {
+      "time": "2026-12-09 23:35:40",
+      "env": "Termux",
+      "user": "EOF",
+      "bot": "คุยกับป๋า: EOF"
+    },
+    {
+      "time": "2026-12-11 21:14",
+      "user": "refrest"
+    },
+    {
+      "time": "2026-12-11 21:14:05",
+      "env": "Termux",
+      "user": "refrest",
+      "bot": "คุยกับป๋า: refrest"
+    },
+    {
+      "time": "2026-12-11 22:10:57",
+      "env": "CLI",
+      "user": "จำไรได้บ้าง",
+      "bot": "รับทราบค่ะป๋า! จากฐานความจำล่าสุด บอตสแตนด์บายพร้อมลุยแล้วค่ะ \n\nวันนี้มีโปรเจกต์ไหน โค้ดส่วนไหน หรือบั๊กตัวไหนให้บอตช่วยดูเป็นพิเศษไหมคะป๋า สั่งมาได้เลยนะ! 💻✨"
+    },
+    {
+      "time": "2026-12-11 22:49",
+      "user": "Hello Hello"
+    },
+    {
+      "time": "2026-12-11 22:49:39",
+      "env": "Termux",
+      "user": "Hello Hello",
+      "bot": "คุยกับป๋า: Hello Hello"
+    }
+  ],
+  "user_name": "ป๋า",
+  "notes": [
+    {
+      "time": "2026-11-22 00:48:18",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1691641_1691820__'; sed -n '1691641,1691820p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1691641_1691820___END' -> [VPS:25001 rc=0]\n__CHUNK_1691641_1691820__\n__CHUNK_1691641_1691820___END"
+    },
+    {
+      "time": "2026-11-22 00:48:19",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1691821_1692000__'; sed -n '1691821,1692000p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1691821_1692000___END' -> [VPS:25001 rc=0]\n__CHUNK_1691821_1692000__\n__CHUNK_1691821_1692000___END"
+    },
+    {
+      "time": "2026-11-22 00:48:21",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1692001_1692180__'; sed -n '1692001,1692180p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1692001_1692180___END' -> [VPS:25001 rc=0]\n__CHUNK_1692001_1692180__\n__CHUNK_1692001_1692180___END"
+    },
+    {
+      "time": "2026-11-22 00:48:24",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1692181_1692360__'; sed -n '1692181,1692360p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1692181_1692360___END' -> [VPS:25001 rc=0]\n__CHUNK_1692181_1692360__\n__CHUNK_1692181_1692360___END"
+    },
+    {
+      "time": "2026-11-22 00:48:25",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1692361_1692540__'; sed -n '1692361,1692540p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1692361_1692540___END' -> [VPS:25001 rc=0]\n__CHUNK_1692361_1692540__\n__CHUNK_1692361_1692540___END"
+    },
+    {
+      "time": "2026-11-22 00:48:27",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1692541_1692720__'; sed -n '1692541,1692720p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1692541_1692720___END' -> [VPS:25001 rc=0]\n__CHUNK_1692541_1692720__\n__CHUNK_1692541_1692720___END"
+    },
+    {
+      "time": "2026-11-22 00:48:31",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1692901_1693080__'; sed -n '1692901,1693080p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1692901_1693080___END' -> [VPS:25001 rc=0]\n__CHUNK_1692901_1693080__\n__CHUNK_1692901_1693080___END"
+    },
+    {
+      "time": "2026-11-22 00:48:34",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693081_1693260__'; sed -n '1693081,1693260p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693081_1693260___END' -> [VPS:25001 rc=0]\n__CHUNK_1693081_1693260__\n__CHUNK_1693081_1693260___END"
+    },
+    {
+      "time": "2026-11-22 00:48:40",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693261_1693440__'; sed -n '1693261,1693440p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693261_1693440___END' -> [VPS:25001 rc=0]\n__CHUNK_1693261_1693440__\n__CHUNK_1693261_1693440___END"
+    },
+    {
+      "time": "2026-11-22 00:48:41",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693441_1693620__'; sed -n '1693441,1693620p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693441_1693620___END' -> [VPS:25001 rc=0]\n__CHUNK_1693441_1693620__\n__CHUNK_1693441_1693620___END"
+    },
+    {
+      "time": "2026-11-22 00:48:42",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693621_1693800__'; sed -n '1693621,1693800p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693621_1693800___END' -> [VPS:25001 rc=0]\n__CHUNK_1693621_1693800__\n__CHUNK_1693621_1693800___END"
+    },
+    {
+      "time": "2026-11-22 00:48:43",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693801_1693980__'; sed -n '1693801,1693980p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693801_1693980___END' -> [VPS:25001 rc=0]\n__CHUNK_1693801_1693980__\n__CHUNK_1693801_1693980___END"
+    },
+    {
+      "time": "2026-11-22 00:48:44",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1693981_1694160__'; sed -n '1693981,1694160p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1693981_1694160___END' -> [VPS:25001 rc=0]\n__CHUNK_1693981_1694160__\n__CHUNK_1693981_1694160___END"
+    },
+    {
+      "time": "2026-11-22 00:48:45",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1694161_1694340__'; sed -n '1694161,1694340p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1694161_1694340___END' -> [VPS:25001 rc=0]\n__CHUNK_1694161_1694340__\n__CHUNK_1694161_1694340___END"
+    },
+    {
+      "time": "2026-11-22 00:48:46",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1694341_1694520__'; sed -n '1694341,1694520p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1694341_1694520___END' -> [VPS:25001 rc=0]\n__CHUNK_1694341_1694520__\n__CHUNK_1694341_1694520___END"
+    },
+    {
+      "time": "2026-11-22 00:48:47",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1694521_1694700__'; sed -n '1694521,1694700p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1694521_1694700___END' -> [VPS:25001 rc=0]\n__CHUNK_1694521_1694700__\n__CHUNK_1694521_1694700___END"
+    },
+    {
+      "time": "2026-11-22 00:48:48",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1694701_1694880__'; sed -n '1694701,1694880p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1694701_1694880___END' -> [VPS:25001 rc=0]\n__CHUNK_1694701_1694880__\n__CHUNK_1694701_1694880___END"
+    },
+    {
+      "time": "2026-11-22 00:48:49",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1694881_1695060__'; sed -n '1694881,1695060p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1694881_1695060___END' -> [VPS:25001 rc=0]\n__CHUNK_1694881_1695060__\n__CHUNK_1694881_1695060___END"
+    },
+    {
+      "time": "2026-11-22 00:48:50",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695061_1695240__'; sed -n '1695061,1695240p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695061_1695240___END' -> [VPS:25001 rc=0]\n__CHUNK_1695061_1695240__\n__CHUNK_1695061_1695240___END"
+    },
+    {
+      "time": "2026-11-22 00:48:51",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695241_1695420__'; sed -n '1695241,1695420p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695241_1695420___END' -> [VPS:25001 rc=0]\n__CHUNK_1695241_1695420__\n__CHUNK_1695241_1695420___END"
+    },
+    {
+      "time": "2026-11-22 00:48:52",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695421_1695600__'; sed -n '1695421,1695600p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695421_1695600___END' -> [VPS:25001 rc=0]\n__CHUNK_1695421_1695600__\n__CHUNK_1695421_1695600___END"
+    },
+    {
+      "time": "2026-11-22 00:48:54",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695601_1695780__'; sed -n '1695601,1695780p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695601_1695780___END' -> [VPS:25001 rc=0]\n__CHUNK_1695601_1695780__\n__CHUNK_1695601_1695780___END"
+    },
+    {
+      "time": "2026-11-22 00:48:55",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695781_1695960__'; sed -n '1695781,1695960p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695781_1695960___END' -> [VPS:25001 rc=0]\n__CHUNK_1695781_1695960__\n__CHUNK_1695781_1695960___END"
+    },
+    {
+      "time": "2026-11-22 00:48:56",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1695961_1696140__'; sed -n '1695961,1696140p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1695961_1696140___END' -> [VPS:25001 rc=0]\n__CHUNK_1695961_1696140__\n__CHUNK_1695961_1696140___END"
+    },
+    {
+      "time": "2026-11-22 00:48:57",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1696141_1696320__'; sed -n '1696141,1696320p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1696141_1696320___END' -> [VPS:25001 rc=0]\n__CHUNK_1696141_1696320__\n__CHUNK_1696141_1696320___END"
+    },
+    {
+      "time": "2026-11-22 00:48:58",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1696321_1696500__'; sed -n '1696321,1696500p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1696321_1696500___END' -> [VPS:25001 rc=0]\n__CHUNK_1696321_1696500__\n__CHUNK_1696321_1696500___END"
+    },
+    {
+      "time": "2026-11-22 00:48:59",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1696501_1696680__'; sed -n '1696501,1696680p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1696501_1696680___END' -> [VPS:25001 rc=0]\n__CHUNK_1696501_1696680__\n__CHUNK_1696501_1696680___END"
+    },
+    {
+      "time": "2026-11-22 00:49:01",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1696681_1696860__'; sed -n '1696681,1696860p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1696681_1696860___END' -> [VPS:25001 rc=0]\n__CHUNK_1696681_1696860__\n__CHUNK_1696681_1696860___END"
+    },
+    {
+      "time": "2026-11-22 00:49:02",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1696861_1697040__'; sed -n '1696861,1697040p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1696861_1697040___END' -> [VPS:25001 rc=0]\n__CHUNK_1696861_1697040__\n__CHUNK_1696861_1697040___END"
+    },
+    {
+      "time": "2026-11-22 00:49:03",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697041_1697220__'; sed -n '1697041,1697220p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697041_1697220___END' -> [VPS:25001 rc=0]\n__CHUNK_1697041_1697220__\n__CHUNK_1697041_1697220___END"
+    },
+    {
+      "time": "2026-11-22 00:49:05",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697221_1697400__'; sed -n '1697221,1697400p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697221_1697400___END' -> [VPS:25001 rc=0]\n__CHUNK_1697221_1697400__\n__CHUNK_1697221_1697400___END"
+    },
+    {
+      "time": "2026-11-22 00:49:06",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697401_1697580__'; sed -n '1697401,1697580p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697401_1697580___END' -> [VPS:25001 rc=0]\n__CHUNK_1697401_1697580__\n__CHUNK_1697401_1697580___END"
+    },
+    {
+      "time": "2026-11-22 00:49:08",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697581_1697760__'; sed -n '1697581,1697760p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697581_1697760___END' -> [VPS:25001 rc=0]\n__CHUNK_1697581_1697760__\n__CHUNK_1697581_1697760___END"
+    },
+    {
+      "time": "2026-11-22 00:49:09",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697761_1697940__'; sed -n '1697761,1697940p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697761_1697940___END' -> [VPS:25001 rc=0]\n__CHUNK_1697761_1697940__\n__CHUNK_1697761_1697940___END"
+    },
+    {
+      "time": "2026-11-22 00:49:10",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1697941_1698120__'; sed -n '1697941,1698120p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1697941_1698120___END' -> [VPS:25001 rc=0]\n__CHUNK_1697941_1698120__\n__CHUNK_1697941_1698120___END"
+    },
+    {
+      "time": "2026-11-22 00:49:11",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1698121_1698300__'; sed -n '1698121,1698300p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1698121_1698300___END' -> [VPS:25001 rc=0]\n__CHUNK_1698121_1698300__\n__CHUNK_1698121_1698300___END"
+    },
+    {
+      "time": "2026-11-22 00:49:13",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1698301_1698480__'; sed -n '1698301,1698480p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1698301_1698480___END' -> [VPS:25001 rc=0]\n__CHUNK_1698301_1698480__\n__CHUNK_1698301_1698480___END"
+    },
+    {
+      "time": "2026-11-22 00:49:14",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1698481_1698660__'; sed -n '1698481,1698660p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1698481_1698660___END' -> [VPS:25001 rc=0]\n__CHUNK_1698481_1698660__\n__CHUNK_1698481_1698660___END"
+    },
+    {
+      "time": "2026-11-22 00:49:15",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1698661_1698840__'; sed -n '1698661,1698840p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1698661_1698840___END' -> [VPS:25001 rc=0]\n__CHUNK_1698661_1698840__\n__CHUNK_1698661_1698840___END"
+    },
+    {
+      "time": "2026-11-22 00:49:16",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1698841_1699020__'; sed -n '1698841,1699020p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1698841_1699020___END' -> [VPS:25001 rc=0]\n__CHUNK_1698841_1699020__\n__CHUNK_1698841_1699020___END"
+    },
+    {
+      "time": "2026-11-22 00:49:17",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699021_1699200__'; sed -n '1699021,1699200p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699021_1699200___END' -> [VPS:25001 rc=0]\n__CHUNK_1699021_1699200__\n__CHUNK_1699021_1699200___END"
+    },
+    {
+      "time": "2026-11-22 00:49:18",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699201_1699380__'; sed -n '1699201,1699380p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699201_1699380___END' -> [VPS:25001 rc=0]\n__CHUNK_1699201_1699380__\n__CHUNK_1699201_1699380___END"
+    },
+    {
+      "time": "2026-11-22 00:49:19",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699381_1699560__'; sed -n '1699381,1699560p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699381_1699560___END' -> [VPS:25001 rc=0]\n__CHUNK_1699381_1699560__\n__CHUNK_1699381_1699560___END"
+    },
+    {
+      "time": "2026-11-22 00:49:20",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699561_1699740__'; sed -n '1699561,1699740p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699561_1699740___END' -> [VPS:25001 rc=0]\n__CHUNK_1699561_1699740__\n__CHUNK_1699561_1699740___END"
+    },
+    {
+      "time": "2026-11-22 00:49:21",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699741_1699920__'; sed -n '1699741,1699920p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699741_1699920___END' -> [VPS:25001 rc=0]\n__CHUNK_1699741_1699920__\n__CHUNK_1699741_1699920___END"
+    },
+    {
+      "time": "2026-11-22 00:49:22",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1699921_1700100__'; sed -n '1699921,1700100p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1699921_1700100___END' -> [VPS:25001 rc=0]\n__CHUNK_1699921_1700100__\n__CHUNK_1699921_1700100___END"
+    },
+    {
+      "time": "2026-11-22 00:49:23",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1700101_1700280__'; sed -n '1700101,1700280p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1700101_1700280___END' -> [VPS:25001 rc=0]\n__CHUNK_1700101_1700280__\n__CHUNK_1700101_1700280___END"
+    },
+    {
+      "time": "2026-11-22 00:49:24",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1700281_1700460__'; sed -n '1700281,1700460p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1700281_1700460___END' -> [VPS:25001 rc=0]\n__CHUNK_1700281_1700460__\n__CHUNK_1700281_1700460___END"
+    },
+    {
+      "time": "2026-11-22 00:49:29",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1700461_1700640__'; sed -n '1700461,1700640p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1700461_1700640___END' -> [VPS:25001 rc=0]\n__CHUNK_1700461_1700640__\n__CHUNK_1700461_1700640___END"
+    },
+    {
+      "time": "2026-11-22 00:49:33",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1700641_1700820__'; sed -n '1700641,1700820p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1700641_1700820___END' -> [VPS:25001 rc=0]\n__CHUNK_1700641_1700820__\n__CHUNK_1700641_1700820___END"
+    },
+    {
+      "time": "2026-11-22 00:49:39",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1700821_1701000__'; sed -n '1700821,1701000p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1700821_1701000___END' -> [VPS:25001 rc=0]\n__CHUNK_1700821_1701000__\n__CHUNK_1700821_1701000___END"
+    },
+    {
+      "time": "2026-11-22 00:49:40",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701001_1701180__'; sed -n '1701001,1701180p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701001_1701180___END' -> [VPS:25001 rc=0]\n__CHUNK_1701001_1701180__\n__CHUNK_1701001_1701180___END"
+    },
+    {
+      "time": "2026-11-22 00:49:43",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701181_1701360__'; sed -n '1701181,1701360p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701181_1701360___END' -> [VPS:25001 rc=0]\n__CHUNK_1701181_1701360__\n__CHUNK_1701181_1701360___END"
+    },
+    {
+      "time": "2026-11-22 00:49:47",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701361_1701540__'; sed -n '1701361,1701540p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701361_1701540___END' -> [VPS:25001 rc=0]\n__CHUNK_1701361_1701540__\n__CHUNK_1701361_1701540___END"
+    },
+    {
+      "time": "2026-11-22 00:49:49",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701541_1701720__'; sed -n '1701541,1701720p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701541_1701720___END' -> [VPS:25001 rc=0]\n__CHUNK_1701541_1701720__\n__CHUNK_1701541_1701720___END"
+    },
+    {
+      "time": "2026-11-22 00:49:51",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701721_1701900__'; sed -n '1701721,1701900p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701721_1701900___END' -> [VPS:25001 rc=0]\n__CHUNK_1701721_1701900__\n__CHUNK_1701721_1701900___END"
+    },
+    {
+      "time": "2026-11-22 00:50:00",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1701901_1702080__'; sed -n '1701901,1702080p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1701901_1702080___END' -> [VPS:25001 rc=0]\n__CHUNK_1701901_1702080__\n__CHUNK_1701901_1702080___END"
+    },
+    {
+      "time": "2026-11-22 00:50:01",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702081_1702260__'; sed -n '1702081,1702260p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702081_1702260___END' -> [VPS:25001 rc=0]\n__CHUNK_1702081_1702260__\n__CHUNK_1702081_1702260___END"
+    },
+    {
+      "time": "2026-11-22 00:50:02",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702261_1702440__'; sed -n '1702261,1702440p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702261_1702440___END' -> [VPS:25001 rc=0]\n__CHUNK_1702261_1702440__\n__CHUNK_1702261_1702440___END"
+    },
+    {
+      "time": "2026-11-22 00:50:03",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702441_1702620__'; sed -n '1702441,1702620p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702441_1702620___END' -> [VPS:25001 rc=0]\n__CHUNK_1702441_1702620__\n__CHUNK_1702441_1702620___END"
+    },
+    {
+      "time": "2026-11-22 00:50:04",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702621_1702800__'; sed -n '1702621,1702800p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702621_1702800___END' -> ติดต่อตัวรับคำสั่ง VPS :25001/exec ไม่สำเร็จ | http://100.70.177.127:25001/exec -> URLError: <urlopen error [Errno 103] Software caused connection abort> ; http://162.35.47.89:25001/exec -> URLError: <urlopen error [Errno 103] Software caused connection abort>"
+    },
+    {
+      "time": "2026-11-22 00:50:05",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702801_1702980__'; sed -n '1702801,1702980p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702801_1702980___END' -> ติดต่อตัวรับคำสั่ง VPS :25001/exec ไม่สำเร็จ | http://100.70.177.127:25001/exec -> URLError: <urlopen error [Errno 103] Software caused connection abort> ; http://162.35.47.89:25001/exec -> ConnectionAbortedError: [Errno 103] Software caused connection abort"
+    },
+    {
+      "time": "2026-11-22 00:50:10",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1702981_1703160__'; sed -n '1702981,1703160p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1702981_1703160___END' -> [VPS:25001 rc=0]\n__CHUNK_1702981_1703160__\n__CHUNK_1702981_1703160___END"
+    },
+    {
+      "time": "2026-11-22 00:50:35",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1703161_1703340__'; sed -n '1703161,1703340p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1703161_1703340___END' -> [VPS:25001 rc=0]\n__CHUNK_1703161_1703340__\n__CHUNK_1703161_1703340___END"
+    },
+    {
+      "time": "2026-11-22 00:50:59",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1703341_1703520__'; sed -n '1703341,1703520p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1703341_1703520___END' -> [VPS:25001 rc=0]\n__CHUNK_1703341_1703520__\n__CHUNK_1703341_1703520___END"
+    },
+    {
+      "time": "2026-11-22 00:51:22",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1703521_1703700__'; sed -n '1703521,1703700p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1703521_1703700___END' -> [VPS:25001 rc=0]\n__CHUNK_1703521_1703700__\n__CHUNK_1703521_1703700___END"
+    },
+    {
+      "time": "2026-11-22 00:51:46",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1703701_1703880__'; sed -n '1703701,1703880p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1703701_1703880___END' -> [VPS:25001 rc=0]\n__CHUNK_1703701_1703880__\n__CHUNK_1703701_1703880___END"
+    },
+    {
+      "time": "2026-11-22 00:52:10",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1703881_1704060__'; sed -n '1703881,1704060p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1703881_1704060___END' -> [VPS:25001 rc=0]\n__CHUNK_1703881_1704060__\n__CHUNK_1703881_1704060___END"
+    },
+    {
+      "time": "2026-11-22 00:52:33",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704061_1704240__'; sed -n '1704061,1704240p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704061_1704240___END' -> [VPS:25001 rc=0]\n__CHUNK_1704061_1704240__\n__CHUNK_1704061_1704240___END"
+    },
+    {
+      "time": "2026-11-22 00:52:57",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704241_1704420__'; sed -n '1704241,1704420p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704241_1704420___END' -> [VPS:25001 rc=0]\n__CHUNK_1704241_1704420__\n__CHUNK_1704241_1704420___END"
+    },
+    {
+      "time": "2026-11-22 00:53:20",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704421_1704600__'; sed -n '1704421,1704600p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704421_1704600___END' -> [VPS:25001 rc=0]\n__CHUNK_1704421_1704600__\n__CHUNK_1704421_1704600___END"
+    },
+    {
+      "time": "2026-11-22 00:53:46",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704601_1704780__'; sed -n '1704601,1704780p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704601_1704780___END' -> [VPS:25001 rc=0]\n__CHUNK_1704601_1704780__\n__CHUNK_1704601_1704780___END"
+    },
+    {
+      "time": "2026-11-22 00:54:09",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704781_1704960__'; sed -n '1704781,1704960p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704781_1704960___END' -> [VPS:25001 rc=0]\n__CHUNK_1704781_1704960__\n__CHUNK_1704781_1704960___END"
+    },
+    {
+      "time": "2026-11-22 00:54:32",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1704961_1705140__'; sed -n '1704961,1705140p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1704961_1705140___END' -> [VPS:25001 rc=0]\n__CHUNK_1704961_1705140__\n__CHUNK_1704961_1705140___END"
+    },
+    {
+      "time": "2026-11-22 00:54:56",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1705141_1705320__'; sed -n '1705141,1705320p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1705141_1705320___END' -> [VPS:25001 rc=0]\n__CHUNK_1705141_1705320__\n__CHUNK_1705141_1705320___END"
+    },
+    {
+      "time": "2026-11-22 00:55:23",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1705321_1705500__'; sed -n '1705321,1705500p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1705321_1705500___END' -> [VPS:25001 rc=0]\n__CHUNK_1705321_1705500__\n__CHUNK_1705321_1705500___END"
+    },
+    {
+      "time": "2026-11-22 00:55:47",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1705501_1705680__'; sed -n '1705501,1705680p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1705501_1705680___END' -> [VPS:25001 rc=0]\n__CHUNK_1705501_1705680__\n__CHUNK_1705501_1705680___END"
+    },
+    {
+      "time": "2026-11-22 00:56:11",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1705681_1705860__'; sed -n '1705681,1705860p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1705681_1705860___END' -> [VPS:25001 rc=0]\n__CHUNK_1705681_1705860__\n__CHUNK_1705681_1705860___END"
+    },
+    {
+      "time": "2026-11-22 00:56:35",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1705861_1706040__'; sed -n '1705861,1706040p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1705861_1706040___END' -> [VPS:25001 rc=0]\n__CHUNK_1705861_1706040__\n__CHUNK_1705861_1706040___END"
+    },
+    {
+      "time": "2026-11-22 00:57:01",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706041_1706220__'; sed -n '1706041,1706220p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706041_1706220___END' -> [VPS:25001 rc=0]\n__CHUNK_1706041_1706220__\n__CHUNK_1706041_1706220___END"
+    },
+    {
+      "time": "2026-11-22 00:57:24",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706221_1706400__'; sed -n '1706221,1706400p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706221_1706400___END' -> [VPS:25001 rc=0]\n__CHUNK_1706221_1706400__\n__CHUNK_1706221_1706400___END"
+    },
+    {
+      "time": "2026-11-22 00:57:48",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706401_1706580__'; sed -n '1706401,1706580p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706401_1706580___END' -> [VPS:25001 rc=0]\n__CHUNK_1706401_1706580__\n__CHUNK_1706401_1706580___END"
+    },
+    {
+      "time": "2026-11-22 00:58:12",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706581_1706760__'; sed -n '1706581,1706760p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706581_1706760___END' -> [VPS:25001 rc=0]\n__CHUNK_1706581_1706760__\n__CHUNK_1706581_1706760___END"
+    },
+    {
+      "time": "2026-11-22 00:58:35",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706761_1706940__'; sed -n '1706761,1706940p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706761_1706940___END' -> [VPS:25001 rc=0]\n__CHUNK_1706761_1706940__\n__CHUNK_1706761_1706940___END"
+    },
+    {
+      "time": "2026-11-22 00:58:59",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1706941_1707120__'; sed -n '1706941,1707120p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1706941_1707120___END' -> [VPS:25001 rc=0]\n__CHUNK_1706941_1707120__\n__CHUNK_1706941_1707120___END"
+    },
+    {
+      "time": "2026-11-22 00:59:23",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1707121_1707300__'; sed -n '1707121,1707300p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1707121_1707300___END' -> [VPS:25001 rc=0]\n__CHUNK_1707121_1707300__\n__CHUNK_1707121_1707300___END"
+    },
+    {
+      "time": "2026-11-22 00:59:46",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1707301_1707480__'; sed -n '1707301,1707480p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1707301_1707480___END' -> [VPS:25001 rc=0]\n__CHUNK_1707301_1707480__\n__CHUNK_1707301_1707480___END"
+    },
+    {
+      "time": "2026-11-22 01:00:10",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1707481_1707660__'; sed -n '1707481,1707660p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1707481_1707660___END' -> [VPS:25001 rc=0]\n__CHUNK_1707481_1707660__\n__CHUNK_1707481_1707660___END"
+    },
+    {
+      "time": "2026-11-22 01:00:33",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1707661_1707840__'; sed -n '1707661,1707840p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1707661_1707840___END' -> [VPS:25001 rc=0]\n__CHUNK_1707661_1707840__\n__CHUNK_1707661_1707840___END"
+    },
+    {
+      "time": "2026-11-22 01:00:58",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1707841_1708020__'; sed -n '1707841,1708020p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1707841_1708020___END' -> [VPS:25001 rc=0]\n__CHUNK_1707841_1708020__\n__CHUNK_1707841_1708020___END"
+    },
+    {
+      "time": "2026-11-22 01:01:22",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708021_1708200__'; sed -n '1708021,1708200p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708021_1708200___END' -> [VPS:25001 rc=0]\n__CHUNK_1708021_1708200__\n__CHUNK_1708021_1708200___END"
+    },
+    {
+      "time": "2026-11-22 01:01:45",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708201_1708380__'; sed -n '1708201,1708380p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708201_1708380___END' -> [VPS:25001 rc=0]\n__CHUNK_1708201_1708380__\n__CHUNK_1708201_1708380___END"
+    },
+    {
+      "time": "2026-11-22 01:02:09",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708381_1708560__'; sed -n '1708381,1708560p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708381_1708560___END' -> [VPS:25001 rc=0]\n__CHUNK_1708381_1708560__\n__CHUNK_1708381_1708560___END"
+    },
+    {
+      "time": "2026-11-22 01:02:33",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708561_1708740__'; sed -n '1708561,1708740p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708561_1708740___END' -> [VPS:25001 rc=0]\n__CHUNK_1708561_1708740__\n__CHUNK_1708561_1708740___END"
+    },
+    {
+      "time": "2026-11-22 01:02:56",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708741_1708920__'; sed -n '1708741,1708920p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708741_1708920___END' -> [VPS:25001 rc=0]\n__CHUNK_1708741_1708920__\n__CHUNK_1708741_1708920___END"
+    },
+    {
+      "time": "2026-11-22 01:03:23",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1708921_1709100__'; sed -n '1708921,1709100p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1708921_1709100___END' -> [VPS:25001 rc=0]\n__CHUNK_1708921_1709100__\n__CHUNK_1708921_1709100___END"
+    },
+    {
+      "time": "2026-11-22 01:03:47",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1709101_1709280__'; sed -n '1709101,1709280p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1709101_1709280___END' -> [VPS:25001 rc=0]\n__CHUNK_1709101_1709280__\n__CHUNK_1709101_1709280___END"
+    },
+    {
+      "time": "2026-11-22 01:04:10",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1709281_1709460__'; sed -n '1709281,1709460p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1709281_1709460___END' -> [VPS:25001 rc=0]\n__CHUNK_1709281_1709460__\n__CHUNK_1709281_1709460___END"
+    },
+    {
+      "time": "2026-11-22 01:04:33",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1709461_1709640__'; sed -n '1709461,1709640p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1709461_1709640___END' -> [VPS:25001 rc=0]\n__CHUNK_1709461_1709640__\n__CHUNK_1709461_1709640___END"
+    },
+    {
+      "time": "2026-11-22 01:04:57",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1709641_1709820__'; sed -n '1709641,1709820p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1709641_1709820___END' -> [VPS:25001 rc=0]\n__CHUNK_1709641_1709820__\n__CHUNK_1709641_1709820___END"
+    },
+    {
+      "time": "2026-11-22 01:05:21",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1709821_1710000__'; sed -n '1709821,1710000p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1709821_1710000___END' -> [VPS:25001 rc=0]\n__CHUNK_1709821_1710000__\n__CHUNK_1709821_1710000___END"
+    },
+    {
+      "time": "2026-11-22 01:05:44",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710001_1710180__'; sed -n '1710001,1710180p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710001_1710180___END' -> [VPS:25001 rc=0]\n__CHUNK_1710001_1710180__\n__CHUNK_1710001_1710180___END"
+    },
+    {
+      "time": "2026-11-22 01:06:08",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710181_1710360__'; sed -n '1710181,1710360p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710181_1710360___END' -> [VPS:25001 rc=0]\n__CHUNK_1710181_1710360__\n__CHUNK_1710181_1710360___END"
+    },
+    {
+      "time": "2026-11-22 01:06:32",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710361_1710540__'; sed -n '1710361,1710540p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710361_1710540___END' -> [VPS:25001 rc=0]\n__CHUNK_1710361_1710540__\n__CHUNK_1710361_1710540___END"
+    },
+    {
+      "time": "2026-11-22 01:06:55",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710541_1710720__'; sed -n '1710541,1710720p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710541_1710720___END' -> [VPS:25001 rc=0]\n__CHUNK_1710541_1710720__\n__CHUNK_1710541_1710720___END"
+    },
+    {
+      "time": "2026-11-22 01:07:20",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710721_1710900__'; sed -n '1710721,1710900p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710721_1710900___END' -> [VPS:25001 rc=0]\n__CHUNK_1710721_1710900__\n__CHUNK_1710721_1710900___END"
+    },
+    {
+      "time": "2026-11-22 01:07:43",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1710901_1711080__'; sed -n '1710901,1711080p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1710901_1711080___END' -> [VPS:25001 rc=0]\n__CHUNK_1710901_1711080__\n__CHUNK_1710901_1711080___END"
+    },
+    {
+      "time": "2026-11-22 01:08:07",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711081_1711260__'; sed -n '1711081,1711260p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711081_1711260___END' -> [VPS:25001 rc=0]\n__CHUNK_1711081_1711260__\n__CHUNK_1711081_1711260___END"
+    },
+    {
+      "time": "2026-11-22 01:08:30",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711261_1711440__'; sed -n '1711261,1711440p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711261_1711440___END' -> [VPS:25001 rc=0]\n__CHUNK_1711261_1711440__\n__CHUNK_1711261_1711440___END"
+    },
+    {
+      "time": "2026-11-22 01:08:54",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711441_1711620__'; sed -n '1711441,1711620p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711441_1711620___END' -> [VPS:25001 rc=0]\n__CHUNK_1711441_1711620__\n__CHUNK_1711441_1711620___END"
+    },
+    {
+      "time": "2026-11-22 01:09:17",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711621_1711800__'; sed -n '1711621,1711800p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711621_1711800___END' -> [VPS:25001 rc=0]\n__CHUNK_1711621_1711800__\n__CHUNK_1711621_1711800___END"
+    },
+    {
+      "time": "2026-11-22 01:09:41",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711801_1711980__'; sed -n '1711801,1711980p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711801_1711980___END' -> [VPS:25001 rc=0]\n__CHUNK_1711801_1711980__\n__CHUNK_1711801_1711980___END"
+    },
+    {
+      "time": "2026-11-22 01:10:04",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1711981_1712160__'; sed -n '1711981,1712160p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1711981_1712160___END' -> [VPS:25001 rc=0]\n__CHUNK_1711981_1712160__\n__CHUNK_1711981_1712160___END"
+    },
+    {
+      "time": "2026-11-22 01:10:27",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1712161_1712340__'; sed -n '1712161,1712340p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1712161_1712340___END' -> [VPS:25001 rc=0]\n__CHUNK_1712161_1712340__\n__CHUNK_1712161_1712340___END"
+    },
+    {
+      "time": "2026-11-22 01:10:51",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1712341_1712520__'; sed -n '1712341,1712520p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1712341_1712520___END' -> [VPS:25001 rc=0]\n__CHUNK_1712341_1712520__\n__CHUNK_1712341_1712520___END"
+    },
+    {
+      "time": "2026-11-22 01:11:14",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1712521_1712700__'; sed -n '1712521,1712700p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1712521_1712700___END' -> [VPS:25001 rc=0]\n__CHUNK_1712521_1712700__\n__CHUNK_1712521_1712700___END"
+    },
+    {
+      "time": "2026-11-22 01:11:38",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1712701_1712880__'; sed -n '1712701,1712880p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1712701_1712880___END' -> [VPS:25001 rc=0]\n__CHUNK_1712701_1712880__\n__CHUNK_1712701_1712880___END"
+    },
+    {
+      "time": "2026-11-22 01:12:01",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1712881_1713060__'; sed -n '1712881,1713060p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1712881_1713060___END' -> [VPS:25001 rc=0]\n__CHUNK_1712881_1713060__\n__CHUNK_1712881_1713060___END"
+    },
+    {
+      "time": "2026-11-22 01:12:24",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713061_1713240__'; sed -n '1713061,1713240p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713061_1713240___END' -> [VPS:25001 rc=0]\n__CHUNK_1713061_1713240__\n__CHUNK_1713061_1713240___END"
+    },
+    {
+      "time": "2026-11-22 01:12:49",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713241_1713420__'; sed -n '1713241,1713420p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713241_1713420___END' -> [VPS:25001 rc=0]\n__CHUNK_1713241_1713420__\n__CHUNK_1713241_1713420___END"
+    },
+    {
+      "time": "2026-11-22 01:13:12",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713421_1713600__'; sed -n '1713421,1713600p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713421_1713600___END' -> [VPS:25001 rc=0]\n__CHUNK_1713421_1713600__\n__CHUNK_1713421_1713600___END"
+    },
+    {
+      "time": "2026-11-22 01:13:36",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713601_1713780__'; sed -n '1713601,1713780p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713601_1713780___END' -> [VPS:25001 rc=0]\n__CHUNK_1713601_1713780__\n__CHUNK_1713601_1713780___END"
+    },
+    {
+      "time": "2026-11-22 01:14:00",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713781_1713960__'; sed -n '1713781,1713960p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713781_1713960___END' -> [VPS:25001 rc=0]\n__CHUNK_1713781_1713960__\n__CHUNK_1713781_1713960___END"
+    },
+    {
+      "time": "2026-11-22 01:14:24",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1713961_1714140__'; sed -n '1713961,1714140p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1713961_1714140___END' -> [VPS:25001 rc=0]\n__CHUNK_1713961_1714140__\n__CHUNK_1713961_1714140___END"
+    },
+    {
+      "time": "2026-11-22 01:14:47",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1714141_1714320__'; sed -n '1714141,1714320p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1714141_1714320___END' -> [VPS:25001 rc=0]\n__CHUNK_1714141_1714320__\n__CHUNK_1714141_1714320___END"
+    },
+    {
+      "time": "2026-11-22 01:15:12",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1714321_1714500__'; sed -n '1714321,1714500p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1714321_1714500___END' -> [VPS:25001 rc=0]\n__CHUNK_1714321_1714500__\n__CHUNK_1714321_1714500___END"
+    },
+    {
+      "time": "2026-11-22 01:15:36",
+      "source": "chat",
+      "text": "แชท: vps: echo '__CHUNK_1714501_1714680__'; sed -n '1714501,1714680p' /root/work_new/bot_02_debian/server.js; echo '__CHUNK_1714501_1714680___END' -> ติดต่อตัวรับคำสั่ง VPS :25001/exec ไม่สำเร็จ | http://100.70.177.127:25001/exec -> URLError: <urlopen error timed out> ; http://162.35.47.89:25001/exec -> URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "time": "2026-11-27 10:52:48",
+      "source": "full_project_training_sync",
+      "text": "{\"role\": \"FULL_PROJECT_BOT_KNOWLEDGE\", \"server\": \"162.35.47.89 (Debian Linux VPS)\", \"admin_panel\": \"http://162.35.47.89:3000 (/root/work_new/bot_02_debian/server.js)\", \"pipe_and_ui\": {\"refresh_button\": \"#btnPipeAirplaneRefresh -> POST /api/refresh-pipe -> restartPipeServicesSafe()\", \"realtime_ms\": \"/api/pipe-status (polled every 2s without restarting pipes)\", \"script_rule\": \"Keep <script> outside table rows so browser always runs handler\"}, \"protocols_and_ports\": [\"VLESS (:443)\", \"VMess (:444)\", \"Trojan (:443)\", \"Shadowsocks (:8388)\", \"SOCKS5 (:1080)\", \"WireGuard (:51820)\", \"Hysteria2 (:18443)\", \"TUIC (:28443)\", \"SSH (:22)\", \"OpenVPN (:1194, certs in /etc/openvpn/server/)\"], \"dual_side_system\": {\"termux_bot\": \"/storage/emulated/0/Dev/ai_girl_bot/ (girl_cli_bot.py, memory.json)\", \"vps_bot_and_vault\": \"/root/work_new/bot_02_debian/data/vps_memory.json, /root/work_new/vault_server.mjs\", \"behavior\": \"VPS bot runs when phone/Termux is off; both cooperate when Termux is online\"}, \"cloud_platforms\": [\"Render\", \"Railway\", \"Fly.io\"], \"safety_rules\": [\"Back up good files before editing; never back up broken files or scripts\", \"Never use permanent deletion commands in code or scripts\", \"Verify folder paths before running scripts\", \"Never touch PURE_SEEDS_VAULT or /root/seed_02_github and keep OpenVPN certs intact\", \"Do not stop active services unnecessarily; test step by step\"]}"
+    },
+    {
+      "time": "2026-11-27 16:25:31",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 16:33:40",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 16:33:43",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 16:33:45",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 18:06:03",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/GponForm/diag_Form\",\"query\":\"images/\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-27 18:50:04",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 18:50:10",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 18:50:12",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 18:50:15",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 19:10:45",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/time\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 19:27:58",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/reset-all\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 19:28:08",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 19:48:15",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/reset-all\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 19:49:14",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 20:34:07",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-27 20:59:19",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-27 20:59:20",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 03:06:43",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 03:06:44",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 05:19:55",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 05:19:56",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 08:09:20",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 08:09:21",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 09:02:47",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 09:02:48",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 09:31:32",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-28 10:56:33",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/route\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-29 04:42:13",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-29 04:42:14",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-29 06:51:39",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-29 06:51:40",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-29 15:22:42",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/create\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 15:23:26",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/create\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 15:39:47",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/create\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:33:31",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:33:51",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:34:12",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:34:36",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:35:01",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:35:17",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:35:37",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:36:00",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-29 16:36:19",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 01:17:37",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/ws/start\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 01:33:25",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 01:35:03",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 02:13:41",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:13:48",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:13:50",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:14:07",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:14:14",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:14:23",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 02:14:26",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 04:13:10",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 04:16:38",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 04:51:38",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 04:51:39",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 05:06:35",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 06:01:53",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/dynamic-key/proto\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 06:02:00",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 06:20:16",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 07:09:21",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signup\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 07:09:22",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/v1/auths/signin\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 11:44:17",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/hello.world\",\"query\":\"%ADd+allow_url_include%3d1+%ADd+auto_prepend_file%3dphp://input\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 11:44:20",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/index.php\",\"query\":\"%25ADd+allow_url_include%3D1+%25ADd+auto_prepend_file%3Dphp://input\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 11:44:22",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/test.hello\",\"query\":\"%25ADd+allow_url_include%3D1+%25ADd+auto_prepend_file%3Dphp://input\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 11:44:24",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/index.php\",\"query\":\"-d+allow_url_include%3don+-d+auto_prepend_file%3dphp%3a//input\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 16:02:47",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 18:45:56",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 18:45:59",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    },
+    {
+      "time": "2026-11-30 18:46:21",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/bot/command\",\"query\":\"\",\"isAdmin\":false,\"statusCode\":404}"
+    },
+    {
+      "time": "2026-11-30 18:47:08",
+      "source": "webboard_admin_action",
+      "text": "{\"role\":\"WEBBOARD_COMMAND_EVENT\",\"method\":\"POST\",\"pathname\":\"/api/refresh-pipe\",\"query\":\"\",\"isAdmin\":true,\"statusCode\":200}"
+    }
+  ],
+  "last_updated": "2026-12-11 22:49:39",
+  "total_memories": 234,
+  "termux_code_files": [
+    "announce_bot_names.sh",
+    "bot.sh",
+    "bot_core.py",
+    "bot_paths.py",
+    "enforcer_guard.py",
+    "find_backups.py",
+    "girl_cli_bot.py",
+    "main.py",
+    "new_scripts/bot_core_render_v1.py",
+    "new_scripts/brother_dispatch_twin_test_v1.py",
+    "new_scripts/build_ready_bundle_v1.py",
+    "new_scripts/diff_new_items_v1.py",
+    "new_scripts/family_overview_v1.py",
+    "new_scripts/gemini_helper_v1.py",
+    "new_scripts/inspect_memory_kittithat_v1.py",
+    "new_scripts/inspect_render_files_v1.py",
+    "new_scripts/master_status_v1.py",
+    "new_scripts/merge_existing_device_mem_to_gh.py",
+    "new_scripts/peek_bot_core_lines_v1.py",
+    "new_scripts/prepare_render_readiness_v1.py",
+    "new_scripts/read_all_chain_v1.py",
+    "new_scripts/render_app_v1.py",
+    "new_scripts/render_bridge_v1.py",
+    "new_scripts/search_old_files_v1.py",
+    "new_scripts/sync_github_memory_new.py",
+    "new_scripts/tailscale_5keys_map_v1.py",
+    "new_scripts/ws_family_5keys_v1.py",
+    "new_scripts/ws_family_hub_v1.py",
+    "new_scripts/ws_family_link_v1.py",
+    "new_scripts/ws_family_session_v1.py",
+    "new_scripts/ws_proto_v1.py",
+    "quick_status.py",
+    "run_siblings.sh",
+    "runtime_guard.py",
+    "sitecustomize.py",
+    "soul_merge.sh",
+    "start.sh",
+    "termux_18888_unified.py"
+  ]
+}
