@@ -4148,7 +4148,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/x-kword-crypt.xml
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/vnd.oasis.opendocument.database.xml
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/atom+xml.xml
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/x-raw-disk-image-xz-compressed.xml
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/x-raw-di<REDACTED_KEY>.xml
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/x-ipynb+json.xml
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/x-lmdb.xml
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/mime/application/vnd.oasis.opendocument.text-flat-xml.xml
@@ -8413,7 +8413,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/grpconv.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-cryptsetup.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-timedated.8.gz
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-ask-password-console.service.8.gz
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-a<REDACTED_KEY>.service.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/userdel.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-fsck@.service.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/dmstats.8.gz
@@ -8504,7 +8504,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-networkd-wait-online@.service.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/killall5.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-growfs.8.gz
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-ask-password-console.path.8.gz
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/systemd-a<REDACTED_KEY>.path.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/runlevel.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/apt-config.8.gz
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/share/man/man8/pam_namespace_helper.8.gz
@@ -9397,7 +9397,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-networkd-persistent-storage.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-update-done.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/initrd-udevadm-cleanup-db.service
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-ask-password-console.service
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-a<REDACTED_KEY>.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/initrd-root-device.target.wants
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/initrd-root-device.target.wants/remote-cryptsetup.target
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/initrd-root-device.target.wants/remote-veritysetup.target
@@ -9513,7 +9513,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/dev-mqueue.mount
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/systemd-tpm2-setup-early.service
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/systemd-ask-password-console.path
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/systemd-a<REDACTED_KEY>.path
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/veritysetup.target
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/local-fs.target
@@ -9591,7 +9591,7 @@
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/veritysetup.target
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-random-seed.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-hibernate-clear.service
-/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-ask-password-console.path
+/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-a<REDACTED_KEY>.path
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/systemd-pcrlock-machine-id.service
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/soft-reboot.target
 /data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian-arm64/rootfs/usr/lib/systemd/system/apt-daily-upgrade.timer
@@ -60587,7 +60587,7 @@
 /data/data/com.termux/files/usr/share/mime/application/vnd.ms-word.document.macroenabled.12.xml
 /data/data/com.termux/files/usr/share/mime/application/vnd.stardivision.chart.xml
 /data/data/com.termux/files/usr/share/mime/application/x-bittorrent.xml
-/data/data/com.termux/files/usr/share/mime/application/x-raw-disk-image-xz-compressed.xml
+/data/data/com.termux/files/usr/share/mime/application/x-raw-di<REDACTED_KEY>.xml
 /data/data/com.termux/files/usr/share/mime/application/vnd.ms-powerpoint.slideshow.macroenabled.12.xml
 /data/data/com.termux/files/usr/share/mime/application/x-gba-rom.xml
 /data/data/com.termux/files/usr/share/mime/application/x-riff.xml
@@ -66809,7 +66809,7 @@
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/media-flash-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/network-wired-symbolic.svg
-/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/drive-harddisk-ieee1394-symbolic.svg
+/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/drive-harddi<REDACTED_KEY>.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/multimedia-player-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/media-optical-bd-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/media-zip-symbolic.svg
@@ -66850,7 +66850,7 @@
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/ac-adapter-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/media-tape-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/scanner-symbolic.svg
-/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/drive-harddisk-solidstate-symbolic.svg
+/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/drive-harddi<REDACTED_KEY>.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/phone-apple-iphone-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/input-keyboard-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/devices/media-removable-symbolic.svg
@@ -67088,7 +67088,7 @@
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/camera-disabled-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/network-cellular-hspa-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/semi-starred-rtl-symbolic.svg
-/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/task-past-due-symbolic.svg
+/data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/ta<REDACTED_KEY>.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/network-wireless-signal-good-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/battery-level-50-plugged-in-symbolic.svg
 /data/data/com.termux/files/usr/share/icons/Adwaita/symbolic/status/battery-level-30-charging-symbolic.svg
@@ -82432,7 +82432,7 @@ def run_workspace_agent(raw_cmd):
             shutil.copytree(tpl_src, tpl_dst, dirs_exist_ok=True)
         return f"🌱 [Workspace Agent]: บันทึกเมล็ดพันธุ์ '{seed_name}' ลง {dest} เรียบร้อย 100%!"
 
-    api_key = get_gemini_key()
+    api_key = "<REDACTED_KEY>"
     if api_key:
         ai_answer = ask_gemini_direct(cmd, api_key)
         mem = load_memory()
@@ -87283,7 +87283,8 @@ if __name__ == "__main__":
 ==================== /data/data/com.termux/files/home/.config/pulse/cookie ====================
 uiLՀc
 Z^(/q+՗Y;$mV8&gs0-2YXNKU,`
-@lUƐRU:l"jqt"F'>j-+4-HZ=oNvcхQ֖u 2-ݓL''Ve_S!Z[P"\齞%!I4"S RZh	yFK=\$y2f{Z
+@lUƐRU:l"jqt"F'>j-+4-HZ=oNvcхQ֖u 2-ݓL''Ve_S!Z[P"\
+齞%!I4"S RZh	yFK=\$y2f{Z
 
 ==================== /data/data/com.termux/files/home/.config/pulse/e1b1610ab5763140387c9dd26af699c2-card-database.simple ====================
 
