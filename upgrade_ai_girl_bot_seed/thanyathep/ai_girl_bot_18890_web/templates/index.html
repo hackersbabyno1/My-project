@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ai_girl_bot</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #111; color: #eee; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mode-group { display: inline-flex; background: #111; border: 1px solid #383838; border-radius: 8px; padding: 2px; gap: 2px; }
+    .mode-btn { background: transparent; color: #bbb; border: none; padding: 7px 11px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    .mode-btn.active { background: #2563eb; color: #fff; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #444; font-size: 15px; }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    .form-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-start; }
+    .form-actions .send-btn { margin-left: auto; }
+    textarea#prompt-input { width: 100%; box-sizing: border-box; min-height: 76px; max-height: 220px; resize: vertical; padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; font-size: 15px; line-height: 1.45; font-family: inherit; }
+    button.send-btn { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.mic.listening { background: #eab308; color: #111; border: none; }
+    button.spk-btn { min-width: 52px; font-size: 18px; line-height: 1; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+    button.spk-btn.off { background: #dc2626; color: #fff; border: 1px solid #f87171; }
+    button.spk-btn.on { background: #16a34a; color: #fff; border: 1px solid #4ade80; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0d0d0d; padding: 12px; border-radius: 8px; line-height: 1.5; }
+    pre.cli-view { font-family: monospace; color: #86efac; border: 1px solid #1f3a29; }
+  
+    .form-actions { flex-wrap: nowrap; gap: 4px; overflow-x: auto; }
+    .key-ctl-wrap { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+    .key-active-btn { padding: 6px 7px; border-radius: 7px; border: 1px solid #2e7d32; background: #14361d; color: #86efac; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .key-active-btn.not-ready { border-color: #991b1b; background: #3b1111; color: #fca5a5; }
+    .key-menu { display: none; align-items: center; gap: 3px; flex-wrap: nowrap; }
+    .key-menu.open { display: inline-flex; }
+    .key-ctl-wrap.open #key-current-btn { display: none; }
+    .key-opt-btn { padding: 5px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+    .key-opt-btn.ready { background: #16a34a; color: #ffffff; border-color: #22c55e; }
+    .key-opt-btn.not-ready { background: #dc2626; color: #ffffff; border-color: #f87171; opacity: 0.9; }
+    .key-opt-btn.selected { outline: 2px solid #ffffff; }
+    .media-stack { display: inline-flex; flex-direction: column; gap: 2px; margin-left: auto; flex-shrink: 0; }
+    .media-stack button { min-width: 28px; height: 18px; padding: 0 5px; border-radius: 5px; font-size: 10px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    button.mic { background: #f3f4f6; color: #111; border: 1px solid #9ca3af; }
+    button.mic.listening { background: #eab308; color: #111; border: 1px solid #facc15; }
+    .form-actions { flex-wrap: nowrap; gap: 4px; overflow-x: auto; align-items: center; }
+    .form-actions .send-btn { margin-left: 0; padding: 9px 12px; font-size: 13px; flex-shrink: 0; }
+    .key-opt-btn { padding: 5px 5px; font-size: 9px; }
+    button.compact-media { min-width: 0; padding: 6px 7px; font-size: 12px; line-height: 1.1; border-radius: 7px; flex-shrink: 0; }
+    button.compact-media.spk-btn { min-width: 0; padding: 6px 7px; font-size: 12px; line-height: 1.1; }
+    button.mic { margin-left: auto; background: #f3f4f6; color: #111; border: 1px solid #9ca3af; }
+    button.mic.listening { background: #eab308; color: #111; border: 1px solid #facc15; }
+    button.spk-btn.off { background: #dc2626; color: #fff; border: 1px solid #f87171; }
+    button.spk-btn.on { background: #16a34a; color: #fff; border: 1px solid #4ade80; }
+    .form-actions { flex-wrap: nowrap; gap: 4px; overflow-x: auto; align-items: center; }
+    .form-actions .send-btn { margin-left: 0; padding: 7px 11px; font-size: 13px; flex-shrink: 0; }
+    .key-ctl-wrap { display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap; flex-shrink: 0; }
+    .key-active-btn { padding: 6px 7px; border-radius: 7px; border: 1px solid #2e7d32; background: #14361d; color: #86efac; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .key-active-btn.not-ready { border-color: #991b1b; background: #3b1111; color: #fca5a5; }
+    .key-menu { display: none; align-items: center; gap: 2px; flex-wrap: nowrap; }
+    .key-menu.open { display: inline-flex; }
+    .key-ctl-wrap.open #key-current-btn { display: none; }
+    .key-opt-btn { padding: 5px 5px; border-radius: 6px; font-size: 9px; font-weight: 700; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+    .key-opt-btn.ready { background: #16a34a; color: #ffffff; border-color: #22c55e; }
+    .key-opt-btn.not-ready { background: #dc2626; color: #ffffff; border-color: #f87171; opacity: 0.9; }
+    .key-opt-btn.selected { outline: 2px solid #ffffff; }
+    .form-actions { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; align-items: stretch; }
+    .key-ctl-wrap { display: inline-flex; align-items: stretch; gap: 3px; flex-wrap: nowrap; flex-shrink: 0; }
+    .key-active-btn { height: 32px; padding: 0 8px; border-radius: 7px; border: 1px solid #2e7d32; background: #14361d; color: #86efac; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; }
+    .key-active-btn.not-ready { border-color: #991b1b; background: #3b1111; color: #fca5a5; }
+    .key-menu { display: none; align-items: stretch; gap: 2px; flex-wrap: nowrap; }
+    .key-menu.open { display: inline-flex; }
+    .key-ctl-wrap.open #key-current-btn { display: none; }
+    .key-opt-btn { height: 32px; padding: 0 5px; border-radius: 6px; font-size: 9px; font-weight: 700; cursor: pointer; border: 1px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; }
+    .key-opt-btn.ready { background: #16a34a; color: #ffffff; border-color: #22c55e; }
+    .key-opt-btn.not-ready { background: #dc2626; color: #ffffff; border-color: #f87171; opacity: 0.9; }
+    .key-opt-btn.selected { outline: 2px solid #ffffff; }
+
+    button.mic, button.spk-btn, button.send-btn {
+      height: 32px;
+      min-width: 0;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    button.mic { margin-left: auto; background: #f3f4f6; color: #111; border: 1px solid #9ca3af; }
+    button.mic.listening { background: #eab308; color: #111; border: 1px solid #facc15; }
+    button.spk-btn.off { background: #dc2626; color: #fff; border: 1px solid #f87171; }
+    button.spk-btn.on { background: #16a34a; color: #fff; border: 1px solid #4ade80; }
+    button.send-btn { margin-left: 0; padding: 0 11px; font-size: 13px; background: #2563eb; color: #fff; border: 1px solid #3b82f6; }
+
+
+
+
+  </style>
+<style id="compactControlsStyle">
+  #ollamaToggleBtn,
+  button[class*="provider"],
+  button[data-provider],
+  button[onclick*="provider"],
+  button[onclick*="Model"],
+  button[onclick*="mode"],
+  button[id*="send"],
+  button[id*="mic"],
+  button[id*="mute"],
+  button[id*="tts"],
+  button[id*="voice"] {
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 5px !important;
+    height: 32px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+  }
+</style>
+<style id="expandActionBtnsStyle">
+  button[id*="send" i],
+  button[id*="mic" i],
+  button[id*="mute" i],
+  button[id*="tts" i],
+  button[id*="voice" i],
+  button[onclick*="send" i],
+  button[onclick*="mic" i],
+  button[onclick*="mute" i],
+  button[onclick*="tts" i],
+  button[onclick*="voice" i] {
+    height: 34px !important;
+    min-width: 36px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+  button[id*="send" i] {
+    min-width: 44px !important;
+    padding: 0 11px !important;
+    font-weight: 700 !important;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <form id="chat-form">
+      <textarea id="prompt-input" rows="3" placeholder="พิมพ์ข้อความ คำสั่งยาวๆ หรือกดไมค์พูด..." required></textarea>
+      <div class="form-actions">
+        <div class="key-ctl-wrap" id="key-ctl-wrap">
+          <button id="ollamaToggleBtn" type="button" onclick="toggleOllama()" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;">Olarma</button>
+  <button id="key-current-btn" class="key-active-btn" type="button" title="กดเพื่อเลือกคีย์">คีย์: ...</button>
+          <div id="key-menu" class="key-menu" aria-label="เลือกสมอง AI"></div>
+        </div>
+        <button id="mic-btn" class="mic compact-media" type="button" aria-label="ไมโครโฟน">🎤</button>
+        <button id="tts-btn" class="spk-btn off compact-media" type="button" aria-label="ลำโพง">🔇</button>
+        <button class="send-btn" type="submit">ส่ง</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <strong id="result-label">ผลลัพธ์:</strong>
+    <pre id="result-box">กำลังโหลดสถานะ...</pre>
+  </div>
+  <script>
+    const input = document.getElementById('prompt-input');
+    const box = document.getElementById('result-box');
+    const label = document.getElementById('result-label');
+    const form = document.getElementById('chat-form');
+    const micBtn = document.getElementById('mic-btn');
+    const ttsBtn = document.getElementById('tts-btn');
+
+    let speakOn = false;
+    let cliBannerText = '';
+
+    async function loadCliBanner() {
+      try {
+        const res = await fetch('/api/cli-banner');
+        const data = await res.json();
+        if (data && data.banner) {
+          cliBannerText = String(data.banner);
+          if (box.textContent === 'กำลังโหลดสถานะ...' || box.textContent === 'รอคำสั่ง...') {
+            box.textContent = cliBannerText;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function syncModeUI() {
+      label.textContent = 'ผลลัพธ์:';
+      input.placeholder = 'พิมพ์ข้อความ คำสั่งยาวๆ หรือกดไมค์พูด...';
+      box.classList.add('cli-view');
+      if (cliBannerText && (box.textContent === 'กำลังโหลดสถานะ...' || box.textContent === 'รอคำสั่ง...')) {
+        box.textContent = cliBannerText;
+      }
+    }
+
+    function syncSpeakerUI() {
+      if (speakOn) {
+        ttsBtn.className = 'spk-btn on';
+        ttsBtn.textContent = '🔊';
+      } else {
+        ttsBtn.className = 'spk-btn off';
+        ttsBtn.textContent = '🔇';
+      }
+    }
+
+    function pickThaiVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => (v.lang || '').toLowerCase().startsWith('th')) || null;
+    }
+
+    function speakReply(text) {
+      if (!speakOn || !text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).slice(0, 800));
+        const thVoice = pickThaiVoice();
+        if (thVoice) u.voice = thVoice;
+        u.lang = 'th-TH';
+        u.rate = 1.0;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => pickThaiVoice();
+    }
+
+    ttsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      speakOn = !speakOn;
+      syncSpeakerUI();
+      if (speakOn) {
+        speakReply('เปิดลำโพงแล้วค่ะ');
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      }
+    });
+
+    syncSpeakerUI();
+    syncModeUI();
+    loadCliBanner();
+    const keyCurrentBtn = document.getElementById('key-current-btn');
+    const keyMenu = document.getElementById('key-menu');
+    let keyState = { selected: 'gemini', all_ready: false, keys: [] };
+
+    function renderKeyUI() {
+      const keys = Array.isArray(keyState.keys) ? keyState.keys : [];
+      const cur = keys.find(k => k.id === keyState.selected) || keys[0] || { id: keyState.selected || 'gemini', label: (keyState.selected || 'GEMINI').toUpperCase(), ready: true };
+      keyCurrentBtn.textContent = cur.label;
+      keyCurrentBtn.className = 'key-active-btn ' + (cur.ready ? 'ready' : 'not-ready');
+      keyMenu.innerHTML = '';
+      keys.forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'key-opt-btn ' + (k.ready ? 'ready' : 'not-ready') + (k.id === keyState.selected ? ' selected' : '');
+        b.textContent = k.label;
+        b.addEventListener('click', async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          try {
+            const r = await fetch('/api/select-key', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ key: k.id })
+            });
+            const d = await r.json();
+            if (d && d.ok && d.status) {
+              keyState = d.status;
+              renderKeyUI();
+              keyMenu.classList.remove('open');
+              document.getElementById('key-ctl-wrap').classList.remove('open');
+            }
+          } catch (e) {}
+        });
+        keyMenu.appendChild(b);
+      });
+    }
+
+    async function loadKeyStatus() {
+      try {
+        const r = await fetch('/api/key-status');
+        const d = await r.json();
+        if (d && Array.isArray(d.keys)) {
+          keyState = d;
+          renderKeyUI();
+        }
+      } catch (e) {}
+    }
+
+    keyCurrentBtn.addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      await loadKeyStatus();
+      const isOpen = keyMenu.classList.toggle('open');
+      document.getElementById('key-ctl-wrap').classList.toggle('open', isOpen);
+    });
+
+    loadKeyStatus();
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      const rec = new SR();
+      rec.lang = 'th-TH';
+      rec.continuous = true;
+      rec.interimResults = true;
+      let isListening = false;
+      let finalTranscript = '';
+      let silenceTimer = null;
+      let maxWaitTimer = null;
+      const SILENCE_WAIT_MS = 3500;
+      const INITIAL_WAIT_MS = 12000;
+
+      function clearMicTimers() {
+        if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+        if (maxWaitTimer) { clearTimeout(maxWaitTimer); maxWaitTimer = null; }
+      }
+
+      function finishListeningAndSend() {
+        isListening = false;
+        clearMicTimers();
+        micBtn.classList.remove('listening');
+        try { rec.stop(); } catch (e) {}
+        const textToSend = (input.value || finalTranscript || '').trim();
+        if (textToSend) {
+          input.value = textToSend;
+          form.requestSubmit();
+        }
+      }
+
+      micBtn.addEventListener('click', () => {
+        if (isListening) {
+          finishListeningAndSend();
+          return;
+        }
+        isListening = true;
+        finalTranscript = '';
+        input.value = '';
+        micBtn.classList.add('listening');
+        box.textContent = 'กำลังฟังเสียง... พูดได้ยาวๆ เลยค่ะ (หยุดพูด 3.5 วินาที หรือกดไมค์ซ้ำเพื่อส่ง)';
+        clearMicTimers();
+        maxWaitTimer = setTimeout(() => {
+          if (isListening) finishListeningAndSend();
+        }, INITIAL_WAIT_MS);
+        try { rec.start(); } catch (e) {}
+      });
+
+      rec.onresult = (e) => {
+        let interim = '';
+        let rebuiltFinal = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const piece = (e.results[i][0] && e.results[i][0].transcript) || '';
+          if (e.results[i].isFinal) {
+            rebuiltFinal += piece;
+          } else {
+            interim += piece;
+          }
+        }
+        finalTranscript = rebuiltFinal;
+        input.value = (finalTranscript + interim).trim();
+        clearMicTimers();
+        silenceTimer = setTimeout(() => {
+          if (isListening) finishListeningAndSend();
+        }, SILENCE_WAIT_MS);
+      };
+
+      rec.onend = () => {
+        if (isListening) {
+          try { rec.start(); } catch (e) {
+            isListening = false;
+            clearMicTimers();
+            micBtn.classList.remove('listening');
+          }
+        } else {
+          clearMicTimers();
+          micBtn.classList.remove('listening');
+        }
+      };
+
+      rec.onerror = (ev) => {
+        if (ev && ev.error === 'no-speech' && isListening) return;
+        isListening = false;
+        clearMicTimers();
+        micBtn.classList.remove('listening');
+      };
+    } else {
+      micBtn.addEventListener('click', () => {
+        box.textContent = 'เบราว์เซอร์นี้ไม่รองรับไมค์ผ่านเว็บ ลองเปิดใน Chrome หรือพิมพ์ข้อความได้เลยค่ะ';
+      });
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (input.value.trim()) form.requestSubmit();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = input.value;
+      box.textContent = 'กำลังประมวลผล...';
+      try {
+        const res = await fetch('/api/shell', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cmd: val })
+        });
+        const data = await res.json();
+        const out = (data.output !== undefined && data.output !== null) ? String(data.output) : JSON.stringify(data, null, 2);
+        const finalText = out || '(ไม่มีผลลัพธ์ออกทาง stdout)';
+        box.textContent = (cliBannerText ? cliBannerText + "\n\n" : "") + finalText;
+        if (speakOn && out) speakReply(out);
+      } catch (err) {
+        box.textContent = String(err);
+      }
+    });
+  </script>
+
+<script>
+async function refreshOllamaStatus() {
+  const btn = document.getElementById("ollamaToggleBtn");
+  if (!btn) return;
+  try {
+    const res = await fetch("/api/ollama");
+    const d = await res.json();
+    const on = Boolean(d && d.running);
+    btn.textContent = on ? "Ollama: ON" : "Ollama: OFF";
+    btn.style.background = on ? "#164e34" : "#3a1d24";
+    btn.style.borderColor = on ? "#22c55e" : "#ef4444";
+  } catch (e) {
+    btn.textContent = "Ollama: ?";
+  }
+}
+async function toggleOllama() {
+  const btn = document.getElementById("ollamaToggleBtn");
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = "Ollama: ...";
+  try {
+    const res = await fetch("/api/ollama", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({action: "toggle"})
+    });
+    const d = await res.json();
+    const on = Boolean(d && d.running);
+    btn.textContent = on ? "Ollama: ON" : "Ollama: OFF";
+    btn.style.background = on ? "#164e34" : "#3a1d24";
+    btn.style.borderColor = on ? "#22c55e" : "#ef4444";
+  } finally {
+    btn.disabled = false;
+  }
+}
+window.addEventListener("DOMContentLoaded", refreshOllamaStatus);
+</script>
+
+<script>
+function paintOlarmaBtn(on) {
+  const btn = document.getElementById("ollamaToggleBtn");
+  if (!btn) return;
+  btn.textContent = "Olarma";
+  btn.style.background = on ? "#16a34a" : "#dc2626";
+  btn.style.borderColor = on ? "#4ade80" : "#f87171";
+  btn.style.color = "#ffffff";
+}
+async function refreshOllamaStatus() {
+  try {
+    const res = await fetch("/api/ollama");
+    const d = await res.json();
+    paintOlarmaBtn(Boolean(d && d.running));
+  } catch (e) {}
+}
+async function toggleOllama() {
+  const btn = document.getElementById("ollamaToggleBtn");
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/ollama", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({action: "toggle"})
+    });
+    const d = await res.json();
+    paintOlarmaBtn(Boolean(d && d.running));
+  } finally {
+    btn.disabled = false;
+  }
+}
+window.addEventListener("DOMContentLoaded", refreshOllamaStatus);
+</script>
+<script id="compactControlsScript">
+(function() {
+  function tightenButtons() {
+    const btns = Array.from(document.querySelectorAll("button"));
+    btns.forEach((b) => {
+      b.style.setProperty("min-width", "0", "important");
+      b.style.setProperty("width", "auto", "important");
+      b.style.setProperty("padding-left", "5px", "important");
+      b.style.setProperty("padding-right", "5px", "important");
+      b.style.setProperty("height", "32px", "important");
+      b.style.setProperty("letter-spacing", "-0.2px", "important");
+      const txt = (b.textContent || "").trim();
+      if (txt && txt.length <= 12) {
+        b.style.setProperty("font-size", "11px", "important");
+      }
+      if (b.parentElement) {
+        b.parentElement.style.setProperty("gap", "4px", "important");
+        b.parentElement.style.setProperty("flex-wrap", "nowrap", "important");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tightenButtons);
+  } else {
+    tightenButtons();
+  }
+  setTimeout(tightenButtons, 150);
+})();
+</script>
+<script id="expandActionBtnsScript">
+(function() {
+  function expandActionButtons() {
+    const btns = Array.from(document.querySelectorAll("button"));
+    btns.forEach((b) => {
+      if (b.id === "ollamaToggleBtn") return;
+      const sig = ((b.id || "") + " " + (b.className || "") + " " + (b.getAttribute("onclick") || "") + " " + (b.textContent || "")).toLowerCase();
+      const isSend = sig.includes("send") || (b.textContent || "").trim() === "ส่ง";
+      const isMedia = sig.includes("mic") || sig.includes("mute") || sig.includes("tts") || sig.includes("voice") || sig.includes("speak") || sig.includes("audio");
+      if (isSend || isMedia) {
+        b.style.setProperty("height", "34px", "important");
+        b.style.setProperty("min-width", isSend ? "44px" : "36px", "important");
+        b.style.setProperty("padding-left", isSend ? "11px" : "8px", "important");
+        b.style.setProperty("padding-right", isSend ? "11px" : "8px", "important");
+        b.style.setProperty("font-size", "12px", "important");
+        b.style.setProperty("line-height", "1", "important");
+        if (isSend) {
+          b.style.setProperty("font-weight", "700", "important");
+        }
+        b.querySelectorAll("svg, i, span").forEach((el) => {
+          el.style.setProperty("width", "14px", "important");
+          el.style.setProperty("height", "14px", "important");
+          el.style.setProperty("font-size", "13px", "important");
+        });
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", expandActionButtons);
+  } else {
+    expandActionButtons();
+  }
+  setTimeout(expandActionButtons, 180);
+})();
+</script>
+<script id="aiProviderSlimScript">
+(function() {
+  const aiNames = new Set(["olarma", "gemini", "groq", "openrouter", "github", "local"]);
+  function slimAiButtons() {
+    document.querySelectorAll("button").forEach((b) => {
+      const txt = (b.textContent || "").trim().toLowerCase();
+      if (b.id === "ollamaToggleBtn" || aiNames.has(txt)) {
+        b.style.setProperty("min-width", "0", "important");
+        b.style.setProperty("width", "auto", "important");
+        b.style.setProperty("padding-left", "3px", "important");
+        b.style.setProperty("padding-right", "3px", "important");
+        b.style.setProperty("font-size", "10.5px", "important");
+        b.style.setProperty("letter-spacing", "-0.3px", "important");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", slimAiButtons);
+  } else {
+    slimAiButtons();
+  }
+  setTimeout(slimAiButtons, 200);
+})();
+</script>
+<script id="sendBtnSlimScript">
+(function() {
+  function slimSendButton() {
+    document.querySelectorAll("button").forEach((b) => {
+      const sig = ((b.id || "") + " " + (b.getAttribute("onclick") || "") + " " + (b.textContent || "")).toLowerCase();
+      if (sig.includes("send") || (b.textContent || "").trim() === "ส่ง") {
+        b.style.setProperty("min-width", "34px", "important");
+        b.style.setProperty("width", "auto", "important");
+        b.style.setProperty("padding-left", "7px", "important");
+        b.style.setProperty("padding-right", "7px", "important");
+        b.style.setProperty("font-size", "11px", "important");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", slimSendButton);
+  } else {
+    slimSendButton();
+  }
+  setTimeout(slimSendButton, 200);
+})();
+</script>
+</body>
+</html>
