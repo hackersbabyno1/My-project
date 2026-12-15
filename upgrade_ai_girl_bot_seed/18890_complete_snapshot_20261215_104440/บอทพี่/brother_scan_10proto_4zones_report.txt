@@ -1,0 +1,109 @@
+============================================================
+รายงานจาก [บอทพี่]: ผลการค้นหาสคริปต์ 10 โปรโตคอล + 4 โซน
+เวลาตรวจเสร็จ: 2/12/2569 19:59:07
+พบในไฟล์โฟลเดอร์: 28 ไฟล์ | พบในคลังความจำ: 5 รายการ
+============================================================
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/data/all_files_scan_24h.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 677 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/data/brother_all_health_20rows_latest.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1472 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/data/brother_all_health_25rows_latest.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1100 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/data/brother_all_health_latest.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 668 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/data/sibling_search_exchange.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 6112 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/backup_scripts/app.py.20261121_163332.bak
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 27519 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/backup_scripts/app.py.20261121_164334.bak
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 27543 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/backup_scripts/app.py.20261121_164420.bak
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 27543 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/backup_scripts/app.py.20261121_164458.bak
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 27543 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/bot_15001.log
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 8415 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/logs/web.log
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 2757220 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/scripts/__pycache__/brother_all_health_24h_10s.cpython-314.pyc
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 14889 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/scripts/app.py
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 28958 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/scripts/brother_all_health_24h_10s.py
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 8132 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_165634/work_new_ai_girl_bot/scripts/sibling_bridge_loop.py
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 3242 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_170808/บอทน้อง/nong_runner_module.js
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1442 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/Debien_AI/debian_root/debian/rootfs/usr/lib/arm-linux-gnueabihf/libsystemd.so.0.40.0
+  คำสำคัญที่พบ: wireguard (ขนาด 776002 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/Debien_AI/debian_root/debian/rootfs/usr/lib/arm-linux-gnueabihf/libudev.so.1.7.10
+  คำสำคัญที่พบ: wireguard (ขนาด 195673 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/admin0/รวมเมล็ดพันธุ์/คำสั่ง termux.txt
+  คำสำคัญที่พบ: dynamic_ui.js (ขนาด 1360 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/brother_github_memory_sync_latest.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1705 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/github_memory_sync_v1.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 4065 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/memory.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 4655644 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/vps_extracted/brother_github_memory_sync_latest.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1705 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/vps_extracted/memory.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 881565 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171412/mem_backup/vps_extracted/vps_memory.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 2836244 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171601/nong_runner_module.js
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 1442 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171601/standby_bro_nong.sh
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 2298 bytes)
+
+[บอทพี่พบในไฟล์] /storage/3531-6530/Download/รอลบ/quarantine_ai_girl_bot/20261201_171601/unified_memory.json
+  คำสำคัญที่พบ: bot_02_debian (ขนาด 16806962 bytes)
+
+[บอทพี่พบในความจำ บรรทัด #49728] คำสำคัญ: bot_02_debian, wireguard, hysteria2, tuic
+"text": "{\"role\": \"FULL_PROJECT_BOT_KNOWLEDGE\", \"server\": \"162.35.47.89 (Debian Linux VPS)\", \"admin_panel\": \"http://162.35.47.89:3000 (/root/work_new/bot_02_debian/server.js)\", \"pipe_and_ui\": {\"refresh_button\": \"#btnPipeAirplaneRefresh -> POST /api/refresh-pipe -> restartPipeServicesSafe()\", \"realtime_ms\": \"/api/pipe-status (polled every 2s without restarting pipes)\", \"script_rule\": \"Keep <script> outside table rows so browser always runs handler\"}, \"protocols_and_ports\": [\"VLESS (:443)\", \"VMess (:444)\", \"Trojan (:443)\", \"Shadowsocks (:8388)\", \"SOCKS5 (:1080)\", \"WireGuard (:51820)\", \"Hysteria2 (:18443)\", \"TUIC (:28443)\", \"SSH (:22)\", \"OpenVPN (:1194, certs in /etc/openvpn/server/)\"], \"dual_side_system\": {\"termux_bot\": \"/storage/emulated/0/Dev/ai_girl_bot/ (girl_cli_bot.py, memory.json)\", \"vps_bot_and_vault\": \"/root/work_new/bot_02_debian/data/vps_memory.json, /root/work_new/vault_server.mjs\", \"behavior\": \"VPS bot runs when phone/Termux is off; both cooperate when Termux is online\"}, \"cloud_platforms\": [\"Render\", \"Railway\", \"Fly.io\"], \"safety_rules\": [\"Back up good files before editing; never back up broken fil ...[ตัดตอน]
+------------------------------------------------------------
+
+[บอทพี่พบในความจำ บรรทัด #49733] คำสำคัญ: bot_02_debian, wireguard, hysteria2, tuic
+"text": "{\"role\": \"FULL_PROJECT_BOT_KNOWLEDGE\", \"server\": \"162.35.47.89 (Debian Linux VPS)\", \"admin_panel\": \"http://162.35.47.89:3000 (/root/work_new/bot_02_debian/server.js)\", \"pipe_and_ui\": {\"refresh_button\": \"#btnPipeAirplaneRefresh -> POST /api/refresh-pipe -> restartPipeServicesSafe()\", \"realtime_ms\": \"/api/pipe-status (polled every 2s without restarting pipes)\", \"script_rule\": \"Keep <script> outside table rows so browser always runs handler\"}, \"protocols_and_ports\": [\"VLESS (:443)\", \"VMess (:444)\", \"Trojan (:443)\", \"Shadowsocks (:8388)\", \"SOCKS5 (:1080)\", \"WireGuard (:51820)\", \"Hysteria2 (:18443)\", \"TUIC (:28443)\", \"SSH (:22)\", \"OpenVPN (:1194, certs in /etc/openvpn/server/)\"], \"dual_side_system\": {\"termux_bot\": \"/storage/emulated/0/Dev/ai_girl_bot/ (girl_cli_bot.py, memory.json)\", \"vps_bot_and_vault\": \"/root/work_new/bot_02_debian/data/vps_memory.json, /root/work_new/vault_server.mjs\", \"behavior\": \"VPS bot runs when phone/Termux is off; both cooperate when Termux is online\"}, \"cloud_platforms\": [\"Render\", \"Railway\", \"Fly.io\"], \"safety_rules\": [\"Back up good files before editing; never back up broken fil ...[ตัดตอน]
+------------------------------------------------------------
+
+[บอทพี่พบในความจำ บรรทัด #52848] คำสำคัญ: hysteria2, tuic, wireguard, โซนแอดมินอิสระ
+"content": "(function() {\n  var K = [], NOW = Date.now(), H = location.hostname || \"162.35.47.89\";\n  var openMap = { admin_free: false, family: false, test: false, general: false };\n  var expMap = {};\n  var PROTOS = [\"VLESS\",\"VMess\",\"Trojan\",\"Shadowsocks\",\"Hysteria2\",\"TUIC\",\"SSH\",\"WireGuard\",\"OpenVPN\",\"SOCKS5\"];\n\n  var ZONES = [\n    {\n      id: \"admin_free\",\n      icon: \"👑\",\n      title: \"โซนแอดมินอิสระ\",\n      subtitle: \"ไม่จำกัดสิทธิ์ · ครบ 10 โปรโตคอล · ปรับเวลา/ไม่จำกัดได้อิสระ\",\n      accent: \"#f59e0b\",\n      border: \"#78350f\",\n      bg: \"#1c1917\",\n      allowHours: true,\n      allowUnlimited: true,\n      defaultUnit: \"unlimited\",\n      defaultAmount: 0\n    },\n    {\n      id: \"family\",\n      icon: \"👨‍👩‍👧\",\n      title: \"กลุ่มครอบครัว\",\n      subtitle: \"ใช้งานฟรี · เพิ่ม/ลบคีย์และปรับเวลาได้อิสระ\",\n      accent: \"#38bdf8\",\n      border: \"#0c4a6e\",\n      bg: \"#0f172a\",\n      allowHours: false,\n      allowUnlimited: true,\n      defaultUnit: \"days\",\n      defaultAmount: 30\n    },\n    {\n      id: \"test\",\n      icon: \"🧪\",\n      title: \"กลุ่มเทสต์ (ผู้ร่วมทดสอบ)\",\n      subtitle: \"แ ...[ตัดตอน]
+------------------------------------------------------------
+
+[บอทพี่พบในความจำ บรรทัด #52911] คำสำคัญ: bot_02_debian, wireguard, hysteria2, tuic, dynamic_ui.js, โซนแอดมินอิสระ
+"content": "{\n  \"bot_name\": \"AI Girl Bot\",\n  \"port\": 15001,\n  \"notes\": [\n    {\n      \"time\": \"2026-11-19 19:02:31\",\n      \"source\": \"/data/data/com.termux/files/home/admin/ai_girl_bot/memory.json\",\n      \"text\": \"{\\\"birth_date\\\": \\\"2026-11-11\\\", \\\"chat_history\\\": [], \\\"user_name\\\": \\\"ป๋า\\\", \\\"termux_code_files\\\": [{\\\"file\\\": \\\"app.py\\\", \\\"lines\\\": 66, \\\"real_lines\\\": 54, \\\"chars\\\": 2324, \\\"skills\\\": 14, \\\"path\\\": \\\"/storage/emulated/0/Dev/ai_girl_bot/app.py\\\", \\\"content\\\": \\\"from flask import Flask, render_template, request, jsonify\\\\nimport subprocess\\\\nimport os\\\\n\\\\napp = Flask(__name__)\\\\n\\\\n@app.route('/')\\\\ndef index():\\\\n    return render_template('index.html')\\\\n\\\\n@app.route('/api/ai-bridge', methods=['POST'])\\\\ndef ai_bridge():\\\\n    data = request.json\\\\n    user_prompt = data.get('prompt', '')\\\\n    \\\\n    final_output = f\\\\\\\"👴 [ปู่ใหญ่ & ครอบครัว AI]: ประมวลผลโจทย์ '{user_prompt}' เรียบร้อย!\\\\\\\"\\\\n    return jsonify({\\\\\\\"status\\\\\\\": \\\\\\\"success\\\\\\\", \\\\\\\"bridge_response\\\\\\\": final_output})\\\\n\\\\n@app.route('/api/ai', ...[ตัดตอน]
+------------------------------------------------------------
+
+[บอทพี่พบในความจำ บรรทัด #53046] คำสำคัญ: bot_02_debian, dynamic_ui.js
+"content": "const fs = require(\"fs\");\nconst cp = require(\"child_process\");\nconst crypto = require(\"crypto\");\nconst GROUPS_FILE = \"/root/work_new/bot_02_debian/custom_groups.json\";\nconst UI_FILE = \"/root/work_new/bot_02_debian/dynamic_ui.js\";\n\nfunction loadGroups() {\n  try {\n    const d = JSON.parse(fs.readFileSync(GROUPS_FILE, \"utf8\"));\n    return Array.isArray(d) ? d : [];\n  } catch (e) { return []; }\n}\nfunction saveGroups(g) {\n  fs.writeFileSync(GROUPS_FILE, JSON.stringify(g, null, 2), \"utf8\");\n}\nfunction syncXray() {\n  const py = [\n    \"import json, subprocess\",\n    \"ks = json.load(open('/root/work_new/bot_02_debian/keys_store.json'))\",\n    \"act = [(k.get('uuid'), k.get('name', 'client')) for k in ks.get('keys', []) if k.get('uuid') and k.get('active', True)]\",\n    \"ids = {u for u, _ in act}\",\n    \"p = '/usr/local/etc/xray/config.json'\",\n    \"d = json.load(open(p))\",\n    \"for ib in d.get('inbounds', []):\",\n    \"    if ib.get('port') in (443, 444):\",\n    \"        cl = ib.setdefault('settings', {}).setdefault('clients', [])\",\n    \"        kept = [c for c in cl if c.get('email') in ('ป๋า (Master)', 'Master Admin') or c.get( ...[ตัดตอน]
+------------------------------------------------------------
